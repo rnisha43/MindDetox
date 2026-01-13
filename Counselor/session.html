@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Session</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col h-screen">
+
+    <!-- Header -->
+    <header
+        class="h-16 px-6 flex items-center justify-between bg-[#16213e]/80 backdrop-blur-md fixed top-0 w-full z-20">
+        <div>
+            <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p><a
+                href="dashboard.html"
+                class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                    data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard</a>
+        </div>
+        <div>
+            <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Patient Management</p>
+            <div class="space-y-2"><a href="my-patients.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="users" class="w-5 h-5"></i> My Patients</a><a href="appointments.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="calendar" class="w-5 h-5"></i> Appointments</a></div>
+        </div>
+        <div>
+            <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Sessions</p>
+            <div class="px-2 mb-2"><a href="session.html"
+                    class="block bg-[#5BA4A4] text-white hover:bg-[#4A8989] px-4 py-3 rounded-xl text-[14px] font-bold text-center transition-all shadow-md shadow-teal-100 flex items-center justify-center gap-2"><i
+                        data-lucide="video" class="w-5 h-5"></i> Start Session</a></div>
+        </div>
+    </header>
+
+    <!-- Main Video Area -->
+    <main class="flex-1 pt-16 relative">
+        <!-- Patient Video (Main) -->
+        <div class="absolute inset-0 bg-slate-800">
+            <img src="../../assets/path-to-placeholder-patient.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'"
+                class="w-full h-full object-cover opacity-80" alt="Patient Video">
+
+            <!-- Patient Name Overlay -->
+            <div
+                class="absolute bottom-24 left-6 bg-black/40 backdrop-blur-md px-4 py-2 rounded-xl text-sm font-bold text-white">
+                Sarah Johnson
+            </div>
+        </div>
+
+        <!-- Counselor Video (Small) -->
+        <div
+            class="absolute top-20 right-6 w-64 h-48 bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10">
+            <img src="../../assets/path-to-placeholder-doctor.jpg"
+                onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'"
+                class="w-full h-full object-cover" alt="My Video">
+        </div>
+
+        <!-- Controls Bar -->
+        <div
+            class="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-[#16213e]/90 backdrop-blur-xl px-8 py-4 rounded-full shadow-2xl border border-white/5">
+            <button
+                class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-all"><i
+                    data-lucide="mic" class="w-5 h-5"></i></button>
+            <button
+                class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-all"><i
+                    data-lucide="video" class="w-5 h-5"></i></button>
+            <button
+                class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-all"><i
+                    data-lucide="monitor" class="w-5 h-5"></i></button>
+            <button
+                class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-all"><i
+                    data-lucide="message-square" class="w-5 h-5"></i></button>
+            <div class="w-px h-8 bg-white/10 mx-2"></div>
+            <a href="dashboard.html"
+                class="w-16 h-12 rounded-full bg-red-500 flex items-center justify-center text-white hover:bg-red-600 transition-all shadow-lg shadow-red-500/30">
+                <i data-lucide="phone-off" class="w-6 h-6"></i>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFB;
+        }
+
+        .sidebar-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .sidebar-item.active {
+            background-color: #5BA4A4;
+            color: white;
+        }
+
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .chat-bubble-me {
+            background: #5BA4A4;
+            color: white;
+            border-radius: 20px 20px 0 20px;
+        }
+
+        .chat-bubble-other {
+            background: #F3F4F6;
+            color: #374151;
+            border-radius: 20px 20px 20px 0;
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen text-slate-700 h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
+        <div class="p-8 flex items-center gap-4">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100"><i
+                    data-lucide="heart" class="text-white w-6 h-6"></i></div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Counselor Portal</p>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-8 mt-4 overflow-y-auto">
+            <div>
+                <div>
+                    <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p><a
+                        href="dashboard.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                            data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard</a>
+                </div>
+                <div>
+                    <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Patient
+                        Management</p>
+                    <div class="space-y-2"><a href="my-patients.html"
+                            class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                                data-lucide="users" class="w-5 h-5"></i> My Patients</a><a href="appointments.html"
+                            class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                                data-lucide="calendar" class="w-5 h-5"></i> Appointments</a></div>
+                </div>
+                <div>
+                    <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Sessions</p>
+                    <div class="px-2 mb-2"><a href="session.html"
+                            class="block bg-[#5BA4A4] text-white hover:bg-[#4A8989] px-4 py-3 rounded-xl text-[14px] font-bold text-center transition-all shadow-md shadow-teal-100 flex items-center justify-center gap-2"><i
+                                data-lucide="video" class="w-5 h-5"></i> Start Session</a></div>
+                </div>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Communication</p><a
+                    href="chat.html"
+                    class="sidebar-item active flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold transition-colors"><i
+                        data-lucide="message-square" class="w-5 h-5"></i> Chat</a>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Medical</p>
+                <div class="space-y-2"><a href="prescription.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                            data-lucide="file-plus" class="w-5 h-5"></i> Prescriptions</a><a href="removal-request.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                            data-lucide="user-x" class="w-5 h-5"></i> Removal Requests</a></div>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Account</p><a
+                    href="profile.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="user" class="w-5 h-5"></i> My Profile</a>
+            </div>
+        </nav>
+        <div class="p-6 border-t border-gray-50 flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold">EW
+            </div>
+            <div>
+                <p class="text-[14px] font-bold text-slate-800 leading-none">Dr. Emily White</p>
+                <p class="text-[12px] text-slate-400 mt-1">Counselor</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-72 flex-1 flex flex-col h-screen">
+        <header
+            class="h-20 bg-white border-b border-gray-100 px-10 flex items-center justify-between sticky top-0 z-10 shrink-0">
+            <h2 class="text-[16px] font-bold text-slate-800">Messages</h2>
+            <div class="flex items-center gap-6"><button class="text-slate-400 hover:text-slate-800"><i
+                        data-lucide="bell" class="w-6 h-6"></i></button><a href="../pages/auth/login.html"
+                    class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">Log
+                    Out <i data-lucide="log-out" class="w-4 h-4"></i></a></div>
+        </header>
+
+        <div class="flex-1 flex overflow-hidden">
+            <!-- Chat List -->
+            <div class="w-80 bg-white border-r border-gray-100 flex flex-col">
+                <div class="p-6 border-b border-gray-50">
+                    <div class="relative"><i data-lucide="search"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i><input
+                            type="text" placeholder="Search messages..."
+                            class="w-full bg-slate-50 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200">
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto p-4 space-y-2">
+                    <button
+                        class="w-full p-4 bg-teal-50 rounded-2xl flex gap-3 text-left border border-teal-100 transition-all">
+                        <div class="relative">
+                            <div
+                                class="w-10 h-10 bg-teal-200 rounded-full flex items-center justify-center text-teal-700 font-bold text-sm">
+                                SJ</div><span
+                                class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-center mb-1">
+                                <h5 class="font-bold text-slate-800 text-sm truncate">Sarah Johnson</h5><span
+                                    class="text-[10px] text-slate-400">9:41 AM</span>
+                            </div>
+                            <p class="text-xs text-slate-500 truncate font-medium">Yes, I'll see you then!</p>
+                        </div>
+                    </button>
+                    <button
+                        class="w-full p-4 bg-white hover:bg-slate-50 rounded-2xl flex gap-3 text-left transition-all">
+                        <div class="relative">
+                            <div
+                                class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">
+                                MC</div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-center mb-1">
+                                <h5 class="font-bold text-slate-800 text-sm truncate">Mike Chen</h5><span
+                                    class="text-[10px] text-slate-400">Yesterday</span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate">Thanks for the resources.</p>
+                        </div>
+                    </button>
+                    <button
+                        class="w-full p-4 bg-white hover:bg-slate-50 rounded-2xl flex gap-3 text-left transition-all">
+                        <div class="relative">
+                            <div
+                                class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold text-sm">
+                                EW</div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-center mb-1">
+                                <h5 class="font-bold text-slate-800 text-sm truncate">Emma Wilson</h5><span
+                                    class="text-[10px] text-slate-400">Mon</span>
+                            </div>
+                            <p class="text-xs text-slate-400 truncate">I've completed the form.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="flex-1 flex flex-col bg-slate-50">
+                <div class="h-16 bg-white border-b border-gray-100 flex items-center justify-between px-8">
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <div
+                                class="w-9 h-9 bg-teal-200 rounded-full flex items-center justify-center text-teal-700 font-bold text-sm">
+                                SJ</div><span
+                                class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm">Sarah Johnson</h4>
+                            <p class="text-xs text-emerald-600 font-medium">Online</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="session.html"
+                            class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-teal-50 hover:text-teal-600 transition-all"><i
+                                data-lucide="video" class="w-4 h-4"></i></a>
+                        <button
+                            class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-teal-50 hover:text-teal-600 transition-all"><i
+                                data-lucide="phone" class="w-4 h-4"></i></button>
+                        <button
+                            class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-teal-50 hover:text-teal-600 transition-all"><i
+                                data-lucide="more-vertical" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-y-auto p-8 space-y-6">
+                    <div class="flex justify-center"><span
+                            class="bg-slate-100 text-slate-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Today</span>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div
+                            class="w-8 h-8 rounded-full bg-teal-200 flex-shrink-0 flex items-center justify-center text-teal-700 font-bold text-xs mt-auto">
+                            SJ</div>
+                        <div class="max-w-[70%]">
+                            <div class="chat-bubble-other p-4 text-sm font-medium shadow-sm">Hi Dr. White, I wanted to
+                                confirm our session time today. Is it still at 10:00 AM?</div>
+                            <span class="text-[10px] text-slate-400 mt-1 block ml-2">9:38 AM</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 flex-row-reverse">
+                        <div class="max-w-[70%]">
+                            <div class="chat-bubble-me p-4 text-sm font-medium shadow-lg shadow-teal-100/50">Hello
+                                Sarah! Yes, we are confirmed for 10:00 AM today. I'm looking forward to it.</div>
+                            <span class="text-[10px] text-slate-400 mt-1 block text-right mr-2">9:40 AM <i
+                                    data-lucide="check-check" class="w-3 h-3 inline ml-1 text-teal-600"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div
+                            class="w-8 h-8 rounded-full bg-teal-200 flex-shrink-0 flex items-center justify-center text-teal-700 font-bold text-xs mt-auto">
+                            SJ</div>
+                        <div class="max-w-[70%]">
+                            <div class="chat-bubble-other p-4 text-sm font-medium shadow-sm">Great, thank you! Yes, I'll
+                                see you then!</div>
+                            <span class="text-[10px] text-slate-400 mt-1 block ml-2">9:41 AM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-white border-t border-gray-100">
+                    <div class="bg-slate-50 rounded-2xl p-2 flex items-center gap-2 border border-slate-100">
+                        <button class="p-2 text-slate-400 hover:text-teal-600 transition-colors"><i data-lucide="plus"
+                                class="w-5 h-5"></i></button>
+                        <input type="text" placeholder="Type a message..."
+                            class="flex-1 bg-transparent text-sm font-medium focus:outline-none placeholder:text-slate-400 px-2">
+                        <button class="p-2 text-slate-400 hover:text-teal-600 transition-colors"><i data-lucide="smile"
+                                class="w-5 h-5"></i></button>
+                        <button
+                            class="bg-[#5BA4A4] hover:bg-[#4A8989] text-white p-2.5 rounded-xl transition-all shadow-md shadow-teal-100"><i
+                                data-lucide="send" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

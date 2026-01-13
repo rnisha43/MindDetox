@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Prescriptions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- jsPDF AutoTable for easier table generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFB;
+        }
+
+        .sidebar-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .sidebar-item.active {
+            background-color: #5BA4A4;
+            color: white;
+        }
+
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen text-slate-700">
+    <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
+        <div class="p-8 flex items-center gap-4">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100"><i
+                    data-lucide="heart" class="text-white w-6 h-6"></i></div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Counselor Portal</p>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-8 mt-4 overflow-y-auto">
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p><a
+                    href="dashboard.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard</a>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Patient Management
+                </p>
+                <div class="space-y-2"><a href="my-patients.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                            data-lucide="users" class="w-5 h-5"></i> My Patients</a><a href="appointments.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                            data-lucide="calendar" class="w-5 h-5"></i> Appointments</a></div>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Sessions</p>
+                <div class="px-2 mb-2"><a href="session.html"
+                        class="block bg-[#5BA4A4] text-white hover:bg-[#4A8989] px-4 py-3 rounded-xl text-[14px] font-bold text-center transition-all shadow-md shadow-teal-100 flex items-center justify-center gap-2"><i
+                            data-lucide="video" class="w-5 h-5"></i> Start Session</a></div>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Communication</p><a
+                    href="chat.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="message-square" class="w-5 h-5"></i> Chat</a>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Medical</p>
+                <div class="space-y-2"><a href="prescription.html"
+                        class="sidebar-item active flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold transition-colors"><i
+                            data-lucide="file-plus" class="w-5 h-5"></i> Prescriptions</a><a href="removal-request.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                            data-lucide="user-x" class="w-5 h-5"></i> Removal Requests</a></div>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Account</p><a
+                    href="profile.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="user" class="w-5 h-5"></i> My Profile</a>
+            </div>
+        </nav>
+        <div class="p-6 border-t border-gray-50 flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold">EW
+            </div>
+            <div>
+                <p class="text-[14px] font-bold text-slate-800 leading-none">Dr. Emily White</p>
+                <p class="text-[12px] text-slate-400 mt-1">Counselor</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="ml-72 flex-1 flex flex-col">
+        <header
+            class="h-20 bg-white border-b border-gray-100 px-10 flex items-center justify-between sticky top-0 z-10">
+            <h2 class="text-[16px] font-bold text-slate-800">Prescriptions</h2>
+            <div class="flex items-center gap-6"><button class="text-slate-400 hover:text-slate-800"><i
+                        data-lucide="bell" class="w-6 h-6"></i></button><a href="../pages/auth/login.html"
+                    class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">Log
+                    Out <i data-lucide="log-out" class="w-4 h-4"></i></a></div>
+        </header>
+
+        <div class="p-10 max-w-6xl mx-auto w-full">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-800">Prescription Management</h3>
+                    <p class="text-slate-400 mt-2 font-medium">Issue and manage digital prescriptions</p>
+                </div>
+                <button onclick="openModal()"
+                    class="bg-[#5BA4A4] hover:bg-[#4A8989] text-white px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg shadow-teal-100"><i
+                        data-lucide="plus" class="w-5 h-5"></i> New Prescription</button>
+            </div>
+
+            <div class="bg-white rounded-[32px] border border-gray-50 card-shadow p-8">
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-left text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <th class="pb-4">Patient</th>
+                            <th class="pb-4">Medication</th>
+                            <th class="pb-4">Dosage</th>
+                            <th class="pb-4">Date Issued</th>
+                            <th class="pb-4">Status</th>
+                            <th class="pb-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm" id="prescriptionTableBody">
+                        <tr class="border-t border-slate-50">
+                            <td class="py-5">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center text-teal-600 font-bold">
+                                        SJ</div>
+                                    <div>
+                                        <p class="font-bold text-slate-800">Sarah Johnson</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-5 text-slate-600 font-medium">Sertraline</td>
+                            <td class="py-5 text-slate-500">50mg Daily</td>
+                            <td class="py-5 text-slate-400">Oct 15, 2025</td>
+                            <td class="py-5"><span
+                                    class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Active</span>
+                            </td>
+                            <td class="py-5 text-right"><button
+                                    onclick="generatePDF('Sarah Johnson', 'Sertraline', '50mg Daily', 'Oct 15, 2025')"
+                                    class="text-teal-600 hover:text-teal-800 font-bold text-sm flex items-center gap-1 ml-auto"><i
+                                        data-lucide="download" class="w-4 h-4"></i> PDF</button></td>
+                        </tr>
+                        <tr class="border-t border-slate-50">
+                            <td class="py-5">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold">
+                                        MC</div>
+                                    <div>
+                                        <p class="font-bold text-slate-800">Mike Chen</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-5 text-slate-600 font-medium">Escitalopram</td>
+                            <td class="py-5 text-slate-500">10mg Daily</td>
+                            <td class="py-5 text-slate-400">Sep 20, 2025</td>
+                            <td class="py-5"><span
+                                    class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Active</span>
+                            </td>
+                            <td class="py-5 text-right"><button
+                                    onclick="generatePDF('Mike Chen', 'Escitalopram', '10mg Daily', 'Sep 20, 2025')"
+                                    class="text-teal-600 hover:text-teal-800 font-bold text-sm flex items-center gap-1 ml-auto"><i
+                                        data-lucide="download" class="w-4 h-4"></i> PDF</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="prescriptionModal"
+        class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-[28px] p-8 w-[500px] shadow-2xl transform transition-all scale-95 opacity-0"
+            id="modalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-slate-800">New Prescription</h3>
+                <button onclick="closeModal()"
+                    class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="prescriptionForm" onsubmit="handlePrescriptionSubmit(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Patient Name</label>
+                        <select
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                            <option value="Sarah Johnson">Sarah Johnson</option>
+                            <option value="Mike Chen">Mike Chen</option>
+                            <option value="Emma Wilson">Emma Wilson</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Medication</label>
+                        <input type="text" placeholder="e.g. Sertraline"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Dosage & Frequency</label>
+                        <input type="text" placeholder="e.g. 50mg Daily"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Notes (Optional)</label>
+                        <textarea placeholder="Instructions..."
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200 h-24"></textarea>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-8">
+                    <button type="button" onclick="closeModal()"
+                        class="flex-1 bg-slate-100 text-slate-600 py-3 rounded-xl font-bold text-sm hover:bg-slate-200">Cancel</button>
+                    <button type="submit"
+                        class="flex-1 bg-[#5BA4A4] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#4A8989]">Issue
+                        Prescription</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const { jsPDF } = window.jspdf;
+
+        function openModal() {
+            const modal = document.getElementById('prescriptionModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Small delay for transition
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('prescriptionModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        function handlePrescriptionSubmit(e) {
+            e.preventDefault();
+            // Just simulate adding (in a real app, send to backend)
+            const inputs = e.target.querySelectorAll('input, select');
+            const patient = inputs[0].value;
+            const medication = inputs[1].value;
+            const dosage = inputs[2].value;
+
+            // Add to table visual (optional, but good for demo)
+            const tbody = document.getElementById('prescriptionTableBody');
+            const tr = document.createElement('tr');
+            tr.className = 'border-t border-slate-50';
+            tr.innerHTML = `
+                <td class="py-5"><div class="flex items-center gap-4"><div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 font-bold">${patient.charAt(0)}</div><div><p class="font-bold text-slate-800">${patient}</p></div></div></td>
+                <td class="py-5 text-slate-600 font-medium">${medication}</td>
+                <td class="py-5 text-slate-500">${dosage}</td>
+                <td class="py-5 text-slate-400">Today</td>
+                <td class="py-5"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Active</span></td>
+                <td class="py-5 text-right"><button onclick="generatePDF('${patient}', '${medication}', '${dosage}', 'Today')" class="text-teal-600 hover:text-teal-800 font-bold text-sm flex items-center gap-1 ml-auto"><i data-lucide="download" class="w-4 h-4"></i> PDF</button></td>
+            `;
+            tbody.insertBefore(tr, tbody.firstChild);
+
+            closeModal();
+            lucide.createIcons();
+
+            // Auto generate PDF for convenience or show success
+            // generatePDF(patient, medication, dosage, 'Today');
+        }
+
+        function generatePDF(patientName, medication, dosage, date) {
+            const doc = new jsPDF();
+
+            // Branding
+            doc.setFillColor(91, 164, 164); // #5BA4A4
+            doc.rect(0, 0, 210, 40, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(24);
+            doc.setFont("helvetica", "bold");
+            doc.text("MindDetox", 20, 20);
+            doc.setFontSize(12);
+            doc.text("Official Prescription", 20, 30);
+
+            // Patient Info
+            doc.setTextColor(51, 65, 85); // Slate 700
+            doc.setFontSize(14);
+            doc.text("Patient Information:", 20, 60);
+            doc.setFontSize(12);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Name: ${patientName}`, 20, 70);
+            doc.text(`Date: ${date}`, 20, 80);
+
+            // Rx Symbol
+            doc.setFontSize(40);
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(91, 164, 164);
+            doc.text("Rx", 20, 110);
+
+            // Medication Details
+            doc.setTextColor(51, 65, 85);
+            doc.setFontSize(16);
+            doc.text(medication, 50, 110);
+            doc.setFontSize(12);
+            doc.setTextColor(100, 116, 139); // Slate 500
+            doc.text(dosage, 50, 118);
+
+            // Advice/Notes (Mock)
+            doc.setDrawColor(200, 200, 200);
+            doc.line(20, 140, 190, 140);
+            doc.setFontSize(12);
+            doc.setTextColor(51, 65, 85);
+            doc.text("Instructions:", 20, 155);
+            doc.setFontSize(11);
+            doc.text("Take as directed. Do not exceed recommended dosage.", 20, 165);
+            doc.text("Consult your counselor if you experience side effects.", 20, 172);
+
+            // Footer / Signature
+            doc.line(20, 250, 90, 250);
+            doc.text("Dr. Emily White", 20, 260);
+            doc.text("Licensed Clinical Psychologist", 20, 266);
+
+            doc.save(`Prescription_${patientName.replace(' ', '_')}.pdf`);
+        }
+    </script>
+</body>
+
+</html>

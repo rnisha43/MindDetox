@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Appointments</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFB;
+        }
+
+        .sidebar-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .sidebar-item.active {
+            background-color: #5BA4A4;
+            color: white;
+        }
+
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen text-slate-700">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
+        <div class="p-8 flex items-center gap-4">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100">
+                <i data-lucide="heart" class="text-white w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Counselor Portal</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-8 mt-4 overflow-y-auto">
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p>
+                <a href="dashboard.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Patient Management
+                </p>
+                <div class="space-y-2">
+                    <a href="my-patients.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="users" class="w-5 h-5"></i> My Patients
+                    </a>
+                    <a href="appointments.html"
+                        class="sidebar-item active flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold transition-colors">
+                        <i data-lucide="calendar" class="w-5 h-5"></i> Appointments
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Sessions</p>
+                <div class="px-2 mb-2">
+                    <a href="session.html"
+                        class="block bg-[#5BA4A4] text-white hover:bg-[#4A8989] px-4 py-3 rounded-xl text-[14px] font-bold text-center transition-all shadow-md shadow-teal-100 flex items-center justify-center gap-2">
+                        <i data-lucide="video" class="w-5 h-5"></i> Start Session
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Communication</p>
+                <a href="chat.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="message-square" class="w-5 h-5"></i> Chat
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Medical</p>
+                <div class="space-y-2">
+                    <a href="prescription.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="file-plus" class="w-5 h-5"></i> Prescriptions
+                    </a>
+                    <a href="removal-request.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="user-x" class="w-5 h-5"></i> Removal Requests
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Account</p>
+                <a href="profile.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="user" class="w-5 h-5"></i> My Profile
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-6 border-t border-gray-50 flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold">EW
+            </div>
+            <div>
+                <p class="text-[14px] font-bold text-slate-800 leading-none">Dr. Emily White</p>
+                <p class="text-[12px] text-slate-400 mt-1">Counselor</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-72 flex-1 flex flex-col">
+        <header
+            class="h-20 bg-white border-b border-gray-100 px-10 flex items-center justify-between sticky top-0 z-10">
+            <h2 class="text-[16px] font-bold text-slate-800">Appointments</h2>
+            <div class="flex items-center gap-6">
+                <button class="text-slate-400 hover:text-slate-800"><i data-lucide="bell" class="w-6 h-6"></i></button>
+                <a href="../pages/auth/login.html"
+                    class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+                    Log Out <i data-lucide="log-out" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="p-10 max-w-6xl mx-auto w-full">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-800">Schedule</h3>
+                    <p class="text-slate-400 mt-2 font-medium">Manage your session calendar</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex bg-white p-1 rounded-2xl border border-slate-100">
+                        <button
+                            class="px-6 py-2 bg-slate-100 rounded-xl text-sm font-bold text-slate-800 shadow-sm">Upcoming</button>
+                        <button class="px-6 py-2 text-sm font-bold text-slate-400 hover:text-slate-600">Past</button>
+                        <button
+                            class="px-6 py-2 text-sm font-bold text-slate-400 hover:text-slate-600">Requests</button>
+                    </div>
+                    <button onclick="openModal()"
+                        class="bg-[#5BA4A4] hover:bg-[#4A8989] text-white px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg shadow-teal-100">
+                        <i data-lucide="plus" class="w-5 h-5"></i> Create Appointment
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Appointment Item -->
+                <div
+                    class="bg-white rounded-[28px] border border-gray-50 card-shadow p-6 flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div
+                            class="flex flex-col items-center justify-center w-16 h-16 bg-teal-50 rounded-2xl text-teal-600">
+                            <span class="text-xs font-bold uppercase">Nov</span>
+                            <span class="text-xl font-bold">14</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800">Sarah Johnson</h4>
+                            <div class="flex items-center gap-4 text-sm text-slate-400 mt-1">
+                                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> 10:00
+                                    AM - 11:00 AM</span>
+                                <span class="flex items-center gap-1"><i data-lucide="video" class="w-4 h-4"></i> Online
+                                    Session</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="session.html"
+                            class="bg-[#5BA4A4] hover:bg-[#4A8989] text-white px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 transition-all">
+                            <i data-lucide="video" class="w-4 h-4"></i> Join
+                        </a>
+                        <button
+                            class="w-12 h-12 bg-slate-50 text-slate-400 rounded-xl flex items-center justify-center hover:bg-slate-100 hover:text-slate-600">
+                            <i data-lucide="edit-3" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Appointment Item -->
+                <div
+                    class="bg-white rounded-[28px] border border-gray-50 card-shadow p-6 flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div
+                            class="flex flex-col items-center justify-center w-16 h-16 bg-slate-50 rounded-2xl text-slate-500">
+                            <span class="text-xs font-bold uppercase">Nov</span>
+                            <span class="text-xl font-bold">14</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800">Mike Chen</h4>
+                            <div class="flex items-center gap-4 text-sm text-slate-400 mt-1">
+                                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> 11:30
+                                    AM - 12:30 PM</span>
+                                <span class="flex items-center gap-1"><i data-lucide="video" class="w-4 h-4"></i> Online
+                                    Session</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-slate-100 text-slate-500 px-6 py-3 rounded-xl font-bold text-sm">Upcoming</span>
+                        <button
+                            class="w-12 h-12 bg-slate-50 text-slate-400 rounded-xl flex items-center justify-center hover:bg-slate-100 hover:text-slate-600">
+                            <i data-lucide="edit-3" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Appointment Item -->
+                <div
+                    class="bg-white rounded-[28px] border border-gray-50 card-shadow p-6 flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div
+                            class="flex flex-col items-center justify-center w-16 h-16 bg-slate-50 rounded-2xl text-slate-500">
+                            <span class="text-xs font-bold uppercase">Nov</span>
+                            <span class="text-xl font-bold">14</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-800">Emma Wilson</h4>
+                            <div class="flex items-center gap-4 text-sm text-slate-400 mt-1">
+                                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> 2:00
+                                    PM - 3:00 PM</span>
+                                <span class="flex items-center gap-1"><i data-lucide="video" class="w-4 h-4"></i> Online
+                                    Session</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-slate-100 text-slate-500 px-6 py-3 rounded-xl font-bold text-sm">Upcoming</span>
+                        <button
+                            class="w-12 h-12 bg-slate-50 text-slate-400 rounded-xl flex items-center justify-center hover:bg-slate-100 hover:text-slate-600">
+                            <i data-lucide="edit-3" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        function openModal() {
+            const modal = document.getElementById('appointmentModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('appointmentModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        function handleAppointmentSubmit(e) {
+            e.preventDefault();
+            const inputs = e.target.querySelectorAll('input, select');
+            const patient = inputs[0].value;
+            const date = inputs[1].value;
+            const time = inputs[2].value;
+            const type = inputs[3].value;
+
+            const container = document.querySelector('.space-y-4');
+            const newCard = document.createElement('div');
+            newCard.className = 'bg-white rounded-[28px] border border-gray-50 card-shadow p-6 flex items-center justify-between';
+            newCard.innerHTML = `
+                <div class="flex items-center gap-6">
+                    <div class="flex flex-col items-center justify-center w-16 h-16 bg-teal-50 rounded-2xl text-teal-600">
+                        <span class="text-xs font-bold uppercase">New</span>
+                        <span class="text-xl font-bold"><i data-lucide="calendar" class="w-5 h-5"></i></span>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-800">${patient}</h4>
+                        <div class="flex items-center gap-4 text-sm text-slate-400 mt-1">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> ${date} • ${time}</span>
+                            <span class="flex items-center gap-1"><i data-lucide="video" class="w-4 h-4"></i> ${type}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="bg-emerald-100 text-emerald-700 px-6 py-3 rounded-xl font-bold text-sm">Scheduled</span>
+                    <button class="w-12 h-12 bg-slate-50 text-slate-400 rounded-xl flex items-center justify-center hover:bg-slate-100 hover:text-slate-600">
+                        <i data-lucide="edit-3" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            `;
+
+            // Insert after the filter buttons div (which is the first child of the parent container usually, but here we are appending to space-y-4)
+            container.insertBefore(newCard, container.firstChild);
+
+            closeModal();
+            lucide.createIcons();
+        }
+    </script>
+
+    <!-- Modal -->
+    <div id="appointmentModal"
+        class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-[28px] p-8 w-[500px] shadow-2xl transform transition-all scale-95 opacity-0"
+            id="modalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-slate-800">New Appointment</h3>
+                <button onclick="closeModal()"
+                    class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleAppointmentSubmit(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Patient</label>
+                        <select
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                            <option value="Sarah Johnson">Sarah Johnson</option>
+                            <option value="Mike Chen">Mike Chen</option>
+                            <option value="Emma Wilson">Emma Wilson</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Date</label>
+                        <input type="date"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Time</label>
+                        <input type="time"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Session Type</label>
+                        <select
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                            <option value="Online Session">Online Session</option>
+                            <option value="In-Person Visit">In-Person Visit</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-8">
+                    <button type="button" onclick="closeModal()"
+                        class="flex-1 bg-slate-100 text-slate-600 py-3 rounded-xl font-bold text-sm hover:bg-slate-200">Cancel</button>
+                    <button type="submit"
+                        class="flex-1 bg-[#5BA4A4] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#4A8989]">Schedule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
