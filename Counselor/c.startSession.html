@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Video Calling Session</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFB; }
+        .sidebar-item:hover { background-color: #F3F4F6; }
+        .sidebar-item.active { background-color: #5BA4A4; color: white; }
+        .sidebar-item.active i { color: white; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        .text-teal-custom { color: #5BA4A4; }
+        .bg-teal-custom { background-color: #5BA4A4; }
+        .border-teal-custom { border-color: #5BA4A4; }
+    </style>
+</head>
+<body class="flex min-h-screen text-slate-700">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
+        <div class="p-8 flex items-center gap-4">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100">
+                <i data-lucide="heart" class="text-white w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Counselor Portal</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-8 mt-6 overflow-y-auto">
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p>
+                <a href="counselor-dashboard.html" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Patient Management</p>
+                <div class="space-y-2">
+                    <a href="c.my patients.html" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="users" class="w-5 h-5"></i> My Patients
+                    </a>
+                    <a href="c.my patients.html" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="calendar" class="w-5 h-5"></i> Appointments
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Sessions</p>
+                <a href="c.appoinments.html" class="sidebar-item active flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold transition-colors">
+                    <i data-lucide="video" class="w-5 h-5"></i> Start Session
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Communication</p>
+                <a href="c.startSession.html" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="message-square" class="w-5 h-5"></i> Chat
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Account</p>
+                <a href="c. removal request.html" class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="user-x" class="w-5 h-5"></i> Remove Request
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-6 border-t border-gray-50 flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold">SM</div>
+            <div>
+                <p class="text-[14px] font-bold text-slate-800 leading-none">Dr. Sarah Mitchell</p>
+                <p class="text-[12px] text-slate-400 mt-1">Counselor</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-72 flex-1 flex flex-col">
+        <!-- Top Bar -->
+        <header class="h-20 bg-white border-b border-gray-100 px-10 flex items-center justify-between sticky top-0 z-10">
+            <h2 class="text-[16px] font-bold text-slate-800">Video Calling Session</h2>
+            <div class="flex items-center gap-6">
+                <button class="text-slate-400 hover:text-slate-800 transition-colors">
+                    <i data-lucide="bell" class="w-6 h-6"></i>
+                </button>
+                <button class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-red-100 transition-all">
+                    Log Out <i data-lucide="log-out" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="bg-white m-10 rounded-[40px] p-16 max-w-[1200px] mx-auto card-shadow">
+            
+            <div class="grid grid-cols-2 gap-20 items-center">
+                <!-- Left: Text and Controls -->
+                <div class="space-y-10">
+                    <div>
+                        <span class="inline-flex items-center gap-2 bg-teal-50 text-teal-600 px-4 py-1.5 rounded-full text-[11px] font-bold border border-teal-100 uppercase tracking-wide">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i> HIPAA Compliant & Secure
+                        </span>
+                        <h3 class="text-[64px] font-bold text-slate-800 leading-[1.1] mt-6">
+                            Secure Video <br> <span class="text-teal-custom">Consultations</span>
+                        </h3>
+                        <p class="text-slate-400 mt-6 text-lg leading-relaxed font-medium">
+                            Connect with your patients instantly through high-quality, encrypted video calls for seamless therapy sessions.
+                        </p>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Instant Meeting -->
+                        <div class="flex items-start gap-6">
+                            <div class="w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center text-teal-custom shrink-0">
+                                <i data-lucide="video" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <div class="max-w-[140px]">
+                                        <h4 class="font-bold text-slate-800">Start an Instant Meeting</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Start a new session immediately</p>
+                                    </div>
+                                    <button class="bg-teal-custom hover:bg-[#489191] text-white px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 transition-all">
+                                        <i data-lucide="plus" class="w-4 h-4"></i> New Meeting
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Meeting -->
+                        <div class="flex items-start gap-6">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-500 shrink-0">
+                                <i data-lucide="calendar" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <div class="max-w-[160px]">
+                                        <h4 class="font-bold text-slate-800">Schedule a Meeting for Later</h4>
+                                        <p class="text-xs text-slate-400 mt-1">Plan and organize future sessions</p>
+                                    </div>
+                                    <button class="bg-white border border-gray-200 text-slate-700 px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 hover:bg-slate-50 transition-all">
+                                        <i data-lucide="calendar" class="w-4 h-4"></i> Schedule
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Join -->
+                    <div class="pt-6 border-t border-gray-50">
+                        <p class="text-center text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-4">Or join with a code</p>
+                        <div class="flex gap-4">
+                            <input type="text" placeholder="Enter meeting code or link" class="flex-1 bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm focus:ring-2 focus:ring-teal-200 outline-none">
+                            <button class="bg-white border border-gray-200 text-slate-700 px-8 py-4 rounded-2xl font-bold text-sm hover:bg-slate-50 transition-all">Join</button>
+                        </div>
+                    </div>
+
+                    <!-- Tech Features -->
+                    <div class="flex items-center justify-between pt-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-500"><i data-lucide="shield" class="w-4 h-4"></i></div>
+                            <p class="text-[10px] font-bold text-slate-500 uppercase leading-tight">End-<br>to-end<br>Encryption</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-500"><i data-lucide="headphones" class="w-4 h-4"></i></div>
+                            <p class="text-[10px] font-bold text-slate-500 uppercase leading-tight">HD<br>Audi<br>& Video</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center text-purple-500"><i data-lucide="monitor" class="w-4 h-4"></i></div>
+                            <p class="text-[10px] font-bold text-slate-500 uppercase leading-tight">Screen<br>Sharing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Mockup Image -->
+                <div class="relative">
+                    <div class="rounded-[40px] overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=800" alt="Session Mockup" class="w-full h-[600px] object-cover">
+                    </div>
+                    <!-- Overlay Card -->
+                    <div class="absolute bottom-10 left-6 right-6 bg-white/90 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/40">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-teal-50 rounded-full flex items-center justify-center text-teal-custom">
+                                    <i data-lucide="video" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-800 text-sm">Next Session</h5>
+                                    <p class="text-[10px] text-slate-400 font-medium">Today at 10:00 AM</p>
+                                </div>
+                            </div>
+                            <span class="bg-emerald-100 text-emerald-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Ready</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-white/50 p-4 rounded-2xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-[#E6F4F1] rounded-full flex items-center justify-center text-[#4FB0AB] font-bold text-sm">AJ</div>
+                                <div>
+                                    <h5 class="font-bold text-slate-800 text-sm">Alex Johnson</h5>
+                                    <p class="text-[10px] text-slate-400 font-medium">60 min session</p>
+                                </div>
+                            </div>
+                            <button class="bg-teal-custom text-white px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-2">Join <i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Features Section -->
+            <div class="mt-32 text-center">
+                <h4 class="text-2xl font-bold text-slate-800">Everything you need for professional therapy sessions</h4>
+                <p class="text-slate-400 mt-3 font-medium">MindDetox provides a comprehensive video consultation platform designed specifically for mental health professionals.</p>
+                
+                <div class="grid grid-cols-3 gap-10 mt-20">
+                    <div class="bg-slate-50/50 p-10 rounded-[40px] border border-slate-50">
+                        <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center text-teal-custom mx-auto mb-8">
+                            <i data-lucide="users" class="w-8 h-8"></i>
+                        </div>
+                        <h5 class="font-bold text-slate-800 text-lg">Patient Management</h5>
+                        <p class="text-sm text-slate-400 mt-6 leading-relaxed">Manage your patient list and access their profiles during sessions with ease.</p>
+                    </div>
+                    <div class="bg-slate-50/50 p-10 rounded-[40px] border border-slate-50">
+                        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-500 mx-auto mb-8">
+                            <i data-lucide="calendar-days" class="w-8 h-8"></i>
+                        </div>
+                        <h5 class="font-bold text-slate-800 text-lg">Smart Scheduling</h5>
+                        <p class="text-sm text-slate-400 mt-6 leading-relaxed">Schedule sessions in advance with automatic reminders for you and your patients.</p>
+                    </div>
+                    <div class="bg-slate-50/50 p-10 rounded-[40px] border border-slate-50">
+                        <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-500 mx-auto mb-8">
+                            <i data-lucide="shield-check" class="w-8 h-8"></i>
+                        </div>
+                        <h5 class="font-bold text-slate-800 text-lg">HIPAA Compliant</h5>
+                        <p class="text-sm text-slate-400 mt-6 leading-relaxed">All sessions are encrypted and fully compliant with healthcare privacy regulations.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
