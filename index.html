@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Your Mental Health Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFB;
+        }
+
+        .hero-pattern {
+            background-color: #5BA4A4;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+
+<body class="text-slate-700 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 bg-[#5BA4A4] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100">
+                    <i data-lucide="heart" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-800 tracking-tight">MindDetox</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-500">
+                <a href="#features" class="hover:text-[#5BA4A4] transition-colors">Features</a>
+                <a href="#how-it-works" class="hover:text-[#5BA4A4] transition-colors">How it Works</a>
+                <a href="#community" class="hover:text-[#5BA4A4] transition-colors">Community</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="pages/auth/login.html"
+                    class="text-sm font-bold text-slate-600 hover:text-[#5BA4A4] transition-colors">Log In</a>
+                <a href="pages/auth/signup.html"
+                    class="bg-[#5BA4A4] hover:bg-[#4A8989] text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-teal-100 transition-all transform hover:-translate-y-0.5">Get
+                    Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="relative z-10">
+                <div
+                    class="inline-flex items-center gap-2 bg-teal-50 text-teal-700 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide mb-6">
+                    <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                    #1 Rated Mental Health App
+                </div>
+                <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                    Find Your Balance <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#5BA4A4] to-teal-400">With
+                        MindDetox</span>
+                </h1>
+                <p class="text-lg text-slate-500 mb-10 leading-relaxed max-w-lg">
+                    Professional counseling, habit tracking, and a supportive community. All in one safe, secure
+                    platform designed for your mental well-being.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="pages/auth/signup.html"
+                        class="bg-[#5BA4A4] hover:bg-[#4A8989] text-white px-8 py-4 rounded-2xl text-base font-bold shadow-xl shadow-teal-100 transition-all transform hover:-translate-y-1 block text-center">
+                        Start Your Journey
+                    </a>
+                    <a href="#how-it-works"
+                        class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-8 py-4 rounded-2xl text-base font-bold transition-all block text-center flex items-center justify-center gap-2">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i> Watch Demo
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center gap-4">
+                    <div class="flex -space-x-4">
+                        <div
+                            class="w-12 h-12 rounded-full border-4 border-white bg-slate-200 bg-[url('https://i.pravatar.cc/150?img=1')] bg-cover">
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full border-4 border-white bg-slate-200 bg-[url('https://i.pravatar.cc/150?img=5')] bg-cover">
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full border-4 border-white bg-slate-200 bg-[url('https://i.pravatar.cc/150?img=8')] bg-cover">
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full border-4 border-white bg-[#5BA4A4] text-white flex items-center justify-center text-xs font-bold">
+                            +2k</div>
+                    </div>
+                    <div>
+                        <div class="flex text-yellow-400 mb-0.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-xs font-bold text-slate-500">Trusted by 2,000+ users</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 hidden md:block">
+                <div
+                    class="absolute -top-20 -right-20 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob">
+                </div>
+                <div
+                    class="absolute -bottom-20 -left-20 w-96 h-96 bg-teal-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000">
+                </div>
+
+                <!-- Hero Image Card -->
+                <div
+                    class="relative bg-white p-6 rounded-[40px] shadow-2xl border border-slate-100 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    <div class="bg-slate-50 rounded-[32px] p-8 overflow-hidden">
+                        <div class="flex items-center justify-between mb-8">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Daily Progress</h3>
+                                <p class="text-sm text-slate-400">Activity Tracking</p>
+                            </div>
+                            <div
+                                class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-[#5BA4A4] shadow-sm">
+                                <i data-lucide="activity" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-end gap-2 h-40 mb-4">
+                            <div class="w-full bg-[#5BA4A4] opacity-20 rounded-t-xl h-[40%]"></div>
+                            <div class="w-full bg-[#5BA4A4] opacity-40 rounded-t-xl h-[60%]"></div>
+                            <div class="w-full bg-[#5BA4A4] opacity-30 rounded-t-xl h-[50%]"></div>
+                            <div class="w-full bg-[#5BA4A4] opacity-60 rounded-t-xl h-[80%]"></div>
+                            <div class="w-full bg-[#5BA4A4] rounded-t-xl h-[70%]"></div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm">
+                            <div
+                                class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-600">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Meditation Goal Met</p>
+                                <p class="text-xs text-slate-400">Just now</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-[#5BA4A4] font-bold tracking-widest uppercase text-xs mb-2 block">Our Features</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Comprehensive Care for Your Mind
+                </h2>
+                <p class="text-slate-500">We provide all the tools you need to manage your mental health journey, from
+                    professional help to self-guided tracking.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div
+                    class="bg-[#F8FAFB] rounded-[32px] p-8 hover:bg-white hover:shadow-xl transition-all border border-transparent hover:border-slate-100 group">
+                    <div
+                        class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-[#5BA4A4] shadow-md mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Expert Counselors</h3>
+                    <p class="text-slate-500 leading-relaxed">Connect with licensed professionals for one-on-one video
+                        sessions tailored to your needs.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div
+                    class="bg-[#F8FAFB] rounded-[32px] p-8 hover:bg-white hover:shadow-xl transition-all border border-transparent hover:border-slate-100 group">
+                    <div
+                        class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-purple-500 shadow-md mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="bar-chart-2" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Habit Tracking</h3>
+                    <p class="text-slate-500 leading-relaxed">Monitor your daily habits, set goals, and visualize your
+                        progress over time with intuitive charts.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div
+                    class="bg-[#F8FAFB] rounded-[32px] p-8 hover:bg-white hover:shadow-xl transition-all border border-transparent hover:border-slate-100 group">
+                    <div
+                        class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-orange-500 shadow-md mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Private & Secure</h3>
+                    <p class="text-slate-500 leading-relaxed">Your privacy is our priority. All sessions and data are
+                        encrypted and strictly confidential.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section id="how-it-works" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-[#5BA4A4] font-bold tracking-widest uppercase text-xs mb-2 block">Simple
+                    Process</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Start Feeling Better Today</h2>
+                <p class="text-slate-500">Three simple steps to begin your journey towards mental wellness.</p>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-slate-200 -z-10"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <!-- Step 1 -->
+                    <div class="text-center bg-slate-50">
+                        <div
+                            class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-[#5BA4A4] shadow-lg mx-auto mb-6 border-4 border-slate-50 relative z-10">
+                            <span class="text-2xl font-bold">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Create Account</h3>
+                        <p class="text-slate-500 text-sm px-4">Sign up in seconds and complete your initial wellness
+                            assessment survey.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="text-center bg-slate-50">
+                        <div
+                            class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-[#5BA4A4] shadow-lg mx-auto mb-6 border-4 border-slate-50 relative z-10">
+                            <span class="text-2xl font-bold">2</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Match with Counselor</h3>
+                        <p class="text-slate-500 text-sm px-4">We'll pair you with a licensed professional specialized
+                            in your specific needs.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="text-center bg-slate-50">
+                        <div
+                            class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-[#5BA4A4] shadow-lg mx-auto mb-6 border-4 border-slate-50 relative z-10">
+                            <span class="text-2xl font-bold">3</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Start Healing</h3>
+                        <p class="text-slate-500 text-sm px-4">Begin one-on-one sessions and track your daily habits to
+                            see real progress.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-[#5BA4A4] font-bold tracking-widest uppercase text-xs mb-2 block">Our
+                        Community</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">You Are Not Alone</h2>
+                    <p class="text-slate-500 mb-8 leading-relaxed">Join thousands of others who are prioritizing their
+                        mental health. Share experiences, get advice, and find support in our moderated, safe community
+                        groups.</p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <div
+                                class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-teal-500 shadow-sm">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">2,500+ Active Members</h4>
+                                <p class="text-xs text-slate-400">Supportive peer groups</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <div
+                                class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-purple-500 shadow-sm">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Daily Workshops</h4>
+                                <p class="text-xs text-slate-400">Guided group sessions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        class="mt-10 bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-slate-800 transition-colors">
+                        Join Community
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-teal-200 to-purple-200 rounded-[40px] transform rotate-3 opacity-30">
+                    </div>
+                    <div class="relative bg-white border border-slate-100 p-8 rounded-[40px] shadow-xl">
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 class="font-bold text-slate-800">Community Feed</h3>
+                            <i data-lucide="more-horizontal" class="text-slate-400"></i>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- Post 1 -->
+                            <div class="border-b border-slate-50 pb-6">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-slate-200 bg-[url('https://i.pravatar.cc/150?img=32')] bg-cover">
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-slate-900">Jessica M.</h5>
+                                        <p class="text-xs text-slate-400">2 hours ago</p>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-slate-600">Just finished my first week of meditation streak!
+                                    detailed in the app. Feeling so much more focused. 🧘‍♀️ #MindDetox</p>
+                                <div class="flex gap-4 mt-3 text-slate-400 text-xs font-bold">
+                                    <span class="flex items-center gap-1 hover:text-red-500 cursor-pointer"><i
+                                            data-lucide="heart" class="w-3 h-3"></i> 24</span>
+                                    <span class="flex items-center gap-1 hover:text-blue-500 cursor-pointer"><i
+                                            data-lucide="message-circle" class="w-3 h-3"></i> 5</span>
+                                </div>
+                            </div>
+
+                            <!-- Post 2 -->
+                            <div>
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-slate-200 bg-[url('https://i.pravatar.cc/150?img=11')] bg-cover">
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-slate-900">David K.</h5>
+                                        <p class="text-xs text-slate-400">5 hours ago</p>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-slate-600">Grateful for my counselor Dr. Emily. The new coping
+                                    strategies are really working for my anxiety.</p>
+                                <div class="flex gap-4 mt-3 text-slate-400 text-xs font-bold">
+                                    <span class="flex items-center gap-1 hover:text-red-500 cursor-pointer"><i
+                                            data-lucide="heart" class="w-3 h-3"></i> 42</span>
+                                    <span class="flex items-center gap-1 hover:text-blue-500 cursor-pointer"><i
+                                            data-lucide="message-circle" class="w-3 h-3"></i> 8</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="bg-slate-900 text-white py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-center gap-8 border-b border-slate-800 pb-12 mb-12">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 bg-[#5BA4A4] rounded-xl flex items-center justify-center shadow-lg shadow-teal-900">
+                            <i data-lucide="heart" class="text-white w-6 h-6"></i>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight">MindDetox</span>
+                    </div>
+                    <div class="flex gap-8 text-sm font-semibold text-slate-400">
+                        <a href="#" class="hover:text-white transition-colors">About Us</a>
+                        <a href="#" class="hover:text-white transition-colors">Careers</a>
+                        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+                <div class="text-center text-slate-500 text-sm">
+                    &copy; 2026 MindDetox Inc. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            lucide.createIcons();
+        </script>
+</body>
+
+</html>

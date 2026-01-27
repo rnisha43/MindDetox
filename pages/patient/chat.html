@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFB;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .sidebar-item.active {
+            background-color: #5BA4A4;
+            color: white;
+        }
+
+        .chat-bubble-counselor {
+            background-color: #f1f5f9;
+            border-radius: 20px 20px 20px 4px;
+        }
+
+        .chat-bubble-patient {
+            background-color: #5ba4a4;
+            border-radius: 20px 20px 4px 20px;
+            color: white;
+        }
+
+        .messages-area {
+            height: calc(100vh - 220px);
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen text-slate-700">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
+        <a href="../../index.html" class="p-8 flex items-center gap-4 hover:opacity-80 transition-opacity block">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100">
+                <i data-lucide="heart" class="text-white w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Patient Portal</p>
+            </div>
+        </a>
+
+        <nav class="flex-1 px-4 space-y-8 mt-4 overflow-y-auto">
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p>
+                <a href="dashboard.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Tracking</p>
+                <a href="habits.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="activity" class="w-5 h-5"></i> Habits & Health
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Care</p>
+                <div class="space-y-2">
+                    <a href="my-counsellor.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="user-circle" class="w-5 h-5"></i> My Counselor
+                    </a>
+                    <a href="appointments.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="calendar" class="w-5 h-5"></i> Appointments
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Medical</p>
+                <div class="space-y-2">
+                    <a href="prescriptions.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="file-text" class="w-5 h-5"></i> Prescriptions
+                    </a>
+                    <a href="payment.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="credit-card" class="w-5 h-5"></i> Payments
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Communication</p>
+                <a href="chat.html"
+                    class="sidebar-item active flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold transition-colors">
+                    <i data-lucide="message-square" class="w-5 h-5"></i> Chat
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Account</p>
+                <a href="profile.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="user" class="w-5 h-5"></i> My Profile
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-6 border-t border-gray-50 flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold">SJ
+            </div>
+            <div>
+                <p class="text-[14px] font-bold text-slate-800 leading-none">Sarah Johnson</p>
+                <p class="text-[12px] text-slate-400 mt-1">Patient</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-72 flex-1 flex flex-col h-screen">
+        <!-- Chat Header -->
+        <header class="h-20 bg-white border-b border-gray-100 px-10 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-600 font-bold">
+                    EW</div>
+                <div>
+                    <h5 class="font-bold text-slate-800">Dr. Emily White</h5>
+                    <p class="text-sm text-emerald-500 flex items-center gap-1"><span
+                            class="w-2 h-2 bg-emerald-500 rounded-full"></span> Online</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-slate-100"><i
+                        data-lucide="phone" class="w-5 h-5"></i></button>
+                <button
+                    class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-slate-100"><i
+                        data-lucide="video" class="w-5 h-5"></i></button>
+                <button
+                    class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-slate-100"><i
+                        data-lucide="more-vertical" class="w-5 h-5"></i></button>
+            </div>
+        </header>
+
+        <!-- Messages -->
+        <div class="messages-area p-10 space-y-6">
+            <!-- Date Separator -->
+            <div class="flex items-center justify-center">
+                <span class="px-4 py-1 bg-slate-100 rounded-full text-xs font-bold text-slate-400">Today</span>
+            </div>
+
+            <!-- Counselor Message -->
+            <div class="flex items-end gap-3 max-w-2xl">
+                <div
+                    class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 text-xs font-bold shrink-0">
+                    EW</div>
+                <div class="chat-bubble-counselor px-5 py-4">
+                    <p class="text-slate-700 text-sm">Good morning Sarah! How are you feeling today? I noticed you've
+                        been keeping up with your mood tracking really well this week.</p>
+                    <span class="text-xs text-slate-400 mt-2 block">9:30 AM</span>
+                </div>
+            </div>
+
+            <!-- Patient Message -->
+            <div class="flex items-end gap-3 max-w-2xl justify-end ml-auto">
+                <div class="chat-bubble-patient px-5 py-4">
+                    <p class="text-sm">Good morning Dr. White! I'm feeling much better this week. The breathing
+                        exercises you recommended have been really helpful.</p>
+                    <span class="text-xs text-white/70 mt-2 block">9:35 AM</span>
+                </div>
+            </div>
+
+            <!-- Counselor Message -->
+            <div class="flex items-end gap-3 max-w-2xl">
+                <div
+                    class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 text-xs font-bold shrink-0">
+                    EW</div>
+                <div class="chat-bubble-counselor px-5 py-4">
+                    <p class="text-slate-700 text-sm">That's wonderful to hear! I'm glad the exercises are working for
+                        you. Remember, we have our session at 10 AM today. Looking forward to it! 😊</p>
+                    <span class="text-xs text-slate-400 mt-2 block">9:40 AM</span>
+                </div>
+            </div>
+
+            <!-- Patient Message -->
+            <div class="flex items-end gap-3 max-w-2xl justify-end ml-auto">
+                <div class="chat-bubble-patient px-5 py-4">
+                    <p class="text-sm">Yes, I've set a reminder! See you then. Thank you for all your support, it really
+                        means a lot.</p>
+                    <span class="text-xs text-white/70 mt-2 block">9:42 AM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="p-6 bg-white border-t border-gray-100">
+            <div class="flex items-center gap-4">
+                <button
+                    class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="paperclip" class="w-5 h-5"></i>
+                </button>
+                <input type="text" placeholder="Type your message..."
+                    class="flex-1 bg-slate-50 rounded-2xl px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200 border border-transparent focus:border-teal-200">
+                <button
+                    class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="smile" class="w-5 h-5"></i>
+                </button>
+                <button
+                    class="w-12 h-12 rounded-2xl bg-[#5BA4A4] flex items-center justify-center text-white hover:bg-[#4A8989]">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

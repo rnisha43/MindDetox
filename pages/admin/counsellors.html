@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Manage Counselors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFB;
+        }
+
+        .sidebar-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .sidebar-item.active {
+            background-color: #5BA4A4;
+            color: white;
+        }
+
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen text-slate-700">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
+        <a href="../../index.html" class="p-8 flex items-center gap-4 hover:opacity-80 transition-opacity block">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100">
+                <i data-lucide="heart" class="text-white w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Admin Portal</p>
+            </div>
+        </a>
+
+        <nav class="flex-1 px-4 space-y-8 mt-4 overflow-y-auto">
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p>
+                <a href="dashboard.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">User Management</p>
+                <div class="space-y-2">
+                    <a href="patients.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="users" class="w-5 h-5"></i> Patients
+                    </a>
+                    <a href="counsellors.html"
+                        class="sidebar-item active flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold transition-colors">
+                        <i data-lucide="stethoscope" class="w-5 h-5"></i> Counselors
+                    </a>
+                    <a href="assignments.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="link" class="w-5 h-5"></i> Assignments
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Analytics</p>
+                <a href="reports.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i> Reports
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Account</p>
+                <a href="profile.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="user" class="w-5 h-5"></i> My Profile
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-6 border-t border-gray-50 flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold">AD
+            </div>
+            <div>
+                <p class="text-[14px] font-bold text-slate-800 leading-none">Admin User</p>
+                <p class="text-[12px] text-slate-400 mt-1">Administrator</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-72 flex-1 flex flex-col">
+        <header
+            class="h-20 bg-white border-b border-gray-100 px-10 flex items-center justify-between sticky top-0 z-10">
+            <h2 class="text-[16px] font-bold text-slate-800">Counselors Management</h2>
+            <div class="flex items-center gap-6">
+                <button class="text-slate-400 hover:text-slate-800"><i data-lucide="bell" class="w-6 h-6"></i></button>
+                <a href="../auth/login.html"
+                    class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+                    Log Out <i data-lucide="log-out" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="p-10 max-w-6xl mx-auto w-full">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-800">Counselors</h3>
+                    <p class="text-slate-400 mt-2 font-medium">Manage counselor accounts and credentials</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <i data-lucide="search"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+                        <input type="text" placeholder="Search counselors..."
+                            class="bg-white rounded-xl pl-12 pr-4 py-3 text-sm border border-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-200 w-64">
+                    </div>
+                    <button onclick="openModal()"
+                        class="bg-[#5BA4A4] hover:bg-[#4A8989] text-white px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg shadow-teal-100">
+                        <i data-lucide="plus" class="w-5 h-5"></i> Add Counselor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Counselor Cards -->
+            <div class="grid grid-cols-2 gap-6">
+                <!-- Counselor 1 -->
+                <div class="bg-white rounded-[28px] border border-gray-50 card-shadow p-8">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-br from-teal-400 to-teal-600 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-teal-100">
+                            EW</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-slate-800">Dr. Emily White</h4>
+                                <span
+                                    class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">Active</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mb-3">Licensed Clinical Psychologist</p>
+                            <div class="flex items-center gap-4 text-xs text-slate-500">
+                                <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 12
+                                    patients</span>
+                                <span class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3"></i> 4.9
+                                    rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Counselor 2 -->
+                <div class="bg-white rounded-[28px] border border-gray-50 card-shadow p-8">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-blue-100">
+                            JR</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-slate-800">Dr. James Roberts</h4>
+                                <span
+                                    class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">Active</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mb-3">Psychiatrist</p>
+                            <div class="flex items-center gap-4 text-xs text-slate-500">
+                                <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 15
+                                    patients</span>
+                                <span class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3"></i> 4.8
+                                    rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Counselor 3 -->
+                <div class="bg-white rounded-[28px] border border-gray-50 card-shadow p-8">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-purple-100">
+                            SM</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-slate-800">Dr. Sarah Mitchell</h4>
+                                <span
+                                    class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">Active</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mb-3">Clinical Therapist</p>
+                            <div class="flex items-center gap-4 text-xs text-slate-500">
+                                <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 10
+                                    patients</span>
+                                <span class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3"></i> 4.7
+                                    rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Counselor 4 - Pending Resignation -->
+                <div class="bg-white rounded-[28px] border-2 border-orange-200 card-shadow p-8">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-orange-100">
+                            AM</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-slate-800">Dr. Alex Martinez</h4>
+                                <span
+                                    class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">Resignation
+                                    Pending</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mb-3">Behavioral Therapist</p>
+                            <div class="flex items-center gap-4 text-xs text-slate-500">
+                                <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 8
+                                    patients</span>
+                                <span class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3"></i> 4.6
+                                    rating</span>
+                            </div>
+                            <button
+                                class="mt-4 bg-orange-50 text-orange-600 px-4 py-2 rounded-lg text-xs font-bold">Review
+                                Request</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        function openModal() {
+            const modal = document.getElementById('counselorModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('counselorModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        function handleCounselorSubmit(e) {
+            e.preventDefault();
+            // In a real app, this would send data to the backend
+            closeModal();
+            // Mock success feedback
+            const container = document.querySelector('.grid.grid-cols-2');
+            const inputs = e.target.querySelectorAll('input');
+            const name = inputs[0].value;
+            const title = inputs[2].value;
+            const newCard = document.createElement('div');
+            newCard.className = 'bg-white rounded-[28px] border border-gray-50 card-shadow p-8';
+            newCard.innerHTML = `
+                <div class="flex items-start gap-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-400 to-teal-600 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-teal-100">${name.charAt(0)}</div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <h4 class="font-bold text-slate-800">${name}</h4>
+                            <span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">Active</span>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-3">${title}</p>
+                        <div class="flex items-center gap-4 text-xs text-slate-500">
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 0 patients</span>
+                            <span class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3"></i> New</span>
+                        </div>
+                    </div>
+                </div>`;
+            container.insertBefore(newCard, container.firstChild);
+            lucide.createIcons();
+            e.target.reset();
+        }
+    </script>
+
+    <!-- Add Counselor Modal -->
+    <div id="counselorModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-[28px] p-8 w-[500px] shadow-2xl transform transition-all scale-95 opacity-0"
+            id="modalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-slate-800">Add New Counselor</h3>
+                <button onclick="closeModal()"
+                    class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleCounselorSubmit(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Full Name</label>
+                        <input type="text" placeholder="Dr. Name Surname"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
+                        <input type="email" placeholder="counselor@minddetox.com"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Title/Specialization</label>
+                        <input type="text" placeholder="e.g. Clinical Psychologist"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">License Number</label>
+                        <input type="text" placeholder="License ID"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
+                            required>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-8">
+                    <button type="button" onclick="closeModal()"
+                        class="flex-1 bg-slate-100 text-slate-600 py-3 rounded-xl font-bold text-sm hover:bg-slate-200">Cancel</button>
+                    <button type="submit"
+                        class="flex-1 bg-[#5BA4A4] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#4A8989]">Add
+                        Counselor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

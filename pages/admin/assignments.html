@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Assignments</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFB;
+        }
+
+        .sidebar-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .sidebar-item.active {
+            background-color: #5BA4A4;
+            color: white;
+        }
+
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen text-slate-700">
+    <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
+        <a href="../../index.html" class="p-8 flex items-center gap-4 hover:opacity-80 transition-opacity block">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100"><i
+                    data-lucide="heart" class="text-white w-6 h-6"></i></div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Admin Portal</p>
+            </div>
+        </a>
+        <nav class="flex-1 px-4 space-y-8 mt-4 overflow-y-auto">
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p><a
+                    href="dashboard.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard</a>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">User Management</p>
+                <div class="space-y-2"><a href="patients.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                            data-lucide="users" class="w-5 h-5"></i> Patients</a><a href="counsellors.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                            data-lucide="stethoscope" class="w-5 h-5"></i> Counselors</a><a href="assignments.html"
+                        class="sidebar-item active flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold transition-colors"><i
+                            data-lucide="link" class="w-5 h-5"></i> Assignments</a></div>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Analytics</p><a
+                    href="reports.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="bar-chart-3" class="w-5 h-5"></i> Reports</a>
+            </div>
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Account</p><a
+                    href="profile.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors"><i
+                        data-lucide="user" class="w-5 h-5"></i> My Profile</a>
+            </div>
+        </nav>
+        <div class="p-6 border-t border-gray-50 flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold">AD
+            </div>
+            <div>
+                <p class="text-[14px] font-bold text-slate-800 leading-none">Admin User</p>
+                <p class="text-[12px] text-slate-400 mt-1">Administrator</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="ml-72 flex-1 flex flex-col">
+        <header
+            class="h-20 bg-white border-b border-gray-100 px-10 flex items-center justify-between sticky top-0 z-10">
+            <h2 class="text-[16px] font-bold text-slate-800">Assignments</h2>
+            <div class="flex items-center gap-6"><button class="text-slate-400 hover:text-slate-800"><i
+                        data-lucide="bell" class="w-6 h-6"></i></button><a href="../auth/login.html"
+                    class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">Log
+                    Out <i data-lucide="log-out" class="w-4 h-4"></i></a></div>
+        </header>
+
+        <div class="p-10 max-w-6xl mx-auto w-full">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-800">Patient-Counselor Assignments</h3>
+                    <p class="text-slate-400 mt-2 font-medium">Manage patient and counselor pairings</p>
+                </div>
+                <button onclick="openModal()"
+                    class="bg-[#5BA4A4] hover:bg-[#4A8989] text-white px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 transition-all shadow-lg shadow-teal-100"><i
+                        data-lucide="plus" class="w-5 h-5"></i> New Assignment</button>
+            </div>
+
+            <div class="bg-white rounded-[32px] border border-gray-50 card-shadow p-8">
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-left text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <th class="pb-4">Patient</th>
+                            <th class="pb-4">Counselor</th>
+                            <th class="pb-4">Status</th>
+                            <th class="pb-4">Assigned</th>
+                            <th class="pb-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-t border-slate-50">
+                            <td class="py-5">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center text-teal-600 font-bold">
+                                        SJ</div>
+                                    <div>
+                                        <p class="font-bold text-slate-800">Sarah Johnson</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-5">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold">
+                                        EW</div>
+                                    <div>
+                                        <p class="font-bold text-slate-800">Dr. Emily White</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-5"><span
+                                    class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Active</span>
+                            </td>
+                            <td class="py-5 text-slate-400">Oct 1, 2025</td>
+                            <td class="py-5 text-right"><button class="text-slate-400 hover:text-red-500"><i
+                                        data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                        </tr>
+                        <tr class="border-t border-slate-50">
+                            <td class="py-5">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 font-bold">
+                                        MC</div>
+                                    <div>
+                                        <p class="font-bold text-slate-800">Mike Chen</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-5">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 font-bold">
+                                        JR</div>
+                                    <div>
+                                        <p class="font-bold text-slate-800">Dr. James Roberts</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-5"><span
+                                    class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Active</span>
+                            </td>
+                            <td class="py-5 text-slate-400">Oct 15, 2025</td>
+                            <td class="py-5 text-right"><button class="text-slate-400 hover:text-red-500"><i
+                                        data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                        </tr>
+                        <tr class="border-t border-slate-50">
+                            <td class="py-5">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 font-bold">
+                                        EW</div>
+                                    <div>
+                                        <p class="font-bold text-slate-800">Emma Wilson</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-5 text-slate-400 italic">Unassigned</td>
+                            <td class="py-5"><span
+                                    class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Pending</span>
+                            </td>
+                            <td class="py-5 text-slate-400">Nov 20, 2025</td>
+                            <td class="py-5 text-right"><button
+                                    class="bg-teal-50 text-teal-600 px-4 py-1.5 rounded-lg text-xs font-bold">Assign</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script>
+        lucide.createIcons();
+
+        function openModal() {
+            const modal = document.getElementById('assignmentModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('assignmentModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        function handleAssignmentSubmit(e) {
+            e.preventDefault();
+            // Mock submission
+            const inputs = e.target.querySelectorAll('select');
+            const patient = inputs[0].options[inputs[0].selectedIndex].text;
+            const counselor = inputs[1].options[inputs[1].selectedIndex].text;
+
+            const tbody = document.querySelector('tbody');
+            const newRow = document.createElement('tr');
+            newRow.className = 'border-t border-slate-50';
+            newRow.innerHTML = `
+                <td class="py-5">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center text-teal-600 font-bold">${patient.charAt(0)}</div>
+                        <div><p class="font-bold text-slate-800">${patient}</p></div>
+                    </div>
+                </td>
+                <td class="py-5">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 font-bold">${counselor.charAt(0)}</div>
+                        <div><p class="font-bold text-slate-800">${counselor}</p></div>
+                    </div>
+                </td>
+                <td class="py-5"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Active</span></td>
+                <td class="py-5 text-slate-400">Just now</td>
+                <td class="py-5 text-right"><button class="text-slate-400 hover:text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+            `;
+            tbody.insertBefore(newRow, tbody.firstChild);
+            closeModal();
+            lucide.createIcons();
+        }
+    </script>
+
+    <!-- Assignment Modal -->
+    <div id="assignmentModal"
+        class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white rounded-[28px] p-8 w-[500px] shadow-2xl transform transition-all scale-95 opacity-0"
+            id="modalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-slate-800">New Assignment.</h3>
+                <button onclick="closeModal()"
+                    class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200"><i
+                        data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleAssignmentSubmit(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Select Patient</label>
+                        <select
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200">
+                            <option>Sarah Johnson</option>
+                            <option>Mike Chen</option>
+                            <option>Emma Wilson</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Assign Counselor</label>
+                        <select
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200">
+                            <option>Dr. Emily White</option>
+                            <option>Dr. James Roberts</option>
+                            <option>Dr. Sarah Mitchell</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Notes</label>
+                        <textarea
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200 h-24"
+                            placeholder="Assignment notes..."></textarea>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-8">
+                    <button type="button" onclick="closeModal()"
+                        class="flex-1 bg-slate-100 text-slate-600 py-3 rounded-xl font-bold text-sm hover:bg-slate-200">Cancel</button>
+                    <button type="submit"
+                        class="flex-1 bg-[#5BA4A4] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#4A8989]">Assign</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

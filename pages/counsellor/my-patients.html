@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Patients - MindDetox</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #55A6A5;
+            --primary-light: #E8F5F5;
+            --sidebar-bg: #F8F9FA;
+            --main-bg: #F4F6F8;
+            --card-bg: #FFFFFF;
+            --text-dark: #2D3748;
+            --text-muted: #718096;
+            --success: #48BB78;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--main-bg);
+            color: var(--text-dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-logo .icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .sidebar-logo .text {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .sidebar-logo .text small {
+            display: block;
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .menu-section {
+            margin-bottom: 20px;
+        }
+
+        .menu-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            padding: 0 15px;
+            margin-bottom: 8px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 15px;
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-bottom: 3px;
+        }
+
+        .menu-item:hover {
+            background: rgba(85, 166, 165, 0.1);
+            color: var(--primary);
+        }
+
+        .menu-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-item i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.85rem;
+        }
+
+        .user-info h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .user-info p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 25px 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .patient-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .patient-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s;
+        }
+
+        .patient-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .patient-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .patient-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .patient-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .session-info {
+            background: #F7FAFC;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="icon"><i class="fa-solid fa-heart"></i></div>
+            <div class="text">MindDetox<small>Counsellor Portal</small></div>
+        </div>
+        <div class="menu-section">
+            <div class="menu-label">Overview</div><a href="dashboard.html" class="menu-item"><i
+                    class="fa-solid fa-grid-2"></i> Dashboard</a>
+        </div>
+        <div class="menu-section">
+            <div class="menu-label">Patients</div><a href="my-patients.html" class="menu-item active"><i
+                    class="fa-solid fa-users"></i> My Patients</a><a href="removal-request.html" class="menu-item"><i
+                    class="fa-solid fa-user-minus"></i> Removal Requests</a>
+        </div>
+        <div class="menu-section">
+            <div class="menu-label">Schedule</div><a href="appointments.html" class="menu-item"><i
+                    class="fa-solid fa-calendar"></i> Appointments</a><a href="session.html" class="menu-item"><i
+                    class="fa-solid fa-video"></i> Sessions</a>
+        </div>
+        <div class="menu-section">
+            <div class="menu-label">Communication</div><a href="chat.html" class="menu-item"><i
+                    class="fa-solid fa-message"></i> Chat</a>
+        </div>
+        <div class="menu-section">
+            <div class="menu-label">Medical</div><a href="prescription.html" class="menu-item"><i
+                    class="fa-solid fa-file-prescription"></i> Prescriptions</a>
+        </div>
+        <div class="sidebar-footer">
+            <div class="user-avatar">EW</div>
+            <div class="user-info">
+                <h4>Dr. Emily White</h4>
+                <p>Counsellor</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="topbar">
+            <h1>My Patients</h1>
+        </div>
+
+        <div class="patient-grid">
+            <div class="patient-card">
+                <div class="patient-avatar">SJ</div>
+                <h3>Sarah Johnson</h3>
+                <p>Anxiety Disorder</p>
+                <div class="session-info"><i class="fa-solid fa-clock"></i> Next: Today 10:00 AM</div>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn-sm btn-primary">Details</button>
+                    <a href="chat.html" class="btn-sm btn-outline">Chat</a>
+                </div>
+            </div>
+            <div class="patient-card">
+                <div class="patient-avatar">MD</div>
+                <h3>Mark Davis</h3>
+                <p>Depression</p>
+                <div class="session-info"><i class="fa-solid fa-clock"></i> Next: Today 11:30 AM</div>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn-sm btn-primary">Details</button>
+                    <a href="chat.html" class="btn-sm btn-outline">Chat</a>
+                </div>
+            </div>
+            <div class="patient-card">
+                <div class="patient-avatar">JW</div>
+                <h3>Jenny Wilson</h3>
+                <p>Stress Management</p>
+                <div class="session-info"><i class="fa-solid fa-clock"></i> Next: Pending</div>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn-sm btn-primary">Details</button>
+                    <a href="chat.html" class="btn-sm btn-outline">Chat</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

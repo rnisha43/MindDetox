@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Chat Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8F9FA; }
+        .sidebar-active { background-color: #4FA89B; color: white !important; }
+        .sidebar-active i { color: white !important; }
+        .chat-bubble-patient { background-color: #f1f5f5; border-radius: 16px 16px 16px 4px; }
+        .chat-bubble-counselor { background-color: #58a1a0; color: white; border-radius: 16px 16px 4px 16px; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .active-patient { border-left: 3px solid #4FA89B; background-color: #F1F7F7; }
+        .teal-text { color: #4FA89B; }
+        .bg-teal-custom { background-color: #4FA89B; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-700">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white border-r border-slate-100 flex flex-col shrink-0">
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center text-white shadow-sm">
+                <i data-lucide="heart" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Counselor Portal</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-7 mt-4 overflow-y-auto">
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Overview</p>
+                <a href="counselor-dashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50 transition-all">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i> Dashboard
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Patient Management</p>
+                <div class="space-y-1">
+                    <a href="c.my patients.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50">
+                        <i data-lucide="users" class="w-4 h-4"></i> My Patients
+                    </a>
+                    <a href="c.appoinments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> Appointments
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Sessions</p>
+                <a href="c.startSession.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50">
+                    <i data-lucide="video" class="w-4 h-4"></i> Start Session
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Communication</p>
+                <a href="#" class="sidebar-active flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow-lg shadow-teal-50">
+                    <i data-lucide="message-square" class="w-4 h-4"></i> Chat
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Account</p>
+                <a href="c. removal request.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-50">
+                    <i data-lucide="user-x" class="w-4 h-4"></i> Resignation
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-4 border-t border-slate-50">
+            <div class="flex items-center gap-3 p-3">
+                <div class="w-10 h-10 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold text-xs shrink-0">SM</div>
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-slate-800 truncate leading-none">Dr. Sarah Mitchell</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Counselor</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN WRAPPER - LANDSCAPE LAYOUT -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- HEADER -->
+        <header class="h-16 bg-white border-b border-slate-100 flex items-center justify-between px-8 shrink-0">
+            <h2 class="text-lg font-bold text-slate-800">Chat</h2>
+            <div class="flex items-center gap-6">
+                <button class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                </button>
+                <button class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-md shadow-red-50">
+                    Log Out <i data-lucide="log-out" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- CHAT AREA - LANDSCAPE THREE COLUMN LAYOUT -->
+        <div class="flex flex-1 overflow-hidden">
+            
+            <!-- COLUMN 1: PATIENT MESSAGES LIST -->
+            <div class="w-80 bg-white border-r border-slate-100 flex flex-col shrink-0">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-bold text-slate-800">Patient Messages</h3>
+                        <span class="text-[10px] font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded-full flex items-center gap-1">
+                            <i data-lucide="users" class="w-3 h-3"></i> 5
+                        </span>
+                    </div>
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300"></i>
+                        <input type="text" placeholder="Search patients..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border-none rounded-xl text-xs focus:ring-1 focus:ring-teal-500 outline-none placeholder:text-slate-300">
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-y-auto scrollbar-hide">
+                    <!-- Alex Johnson (Active) -->
+                    <div class="active-patient p-4 cursor-pointer transition-all">
+                        <div class="flex gap-3">
+                            <div class="relative shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#5BA4A4] font-bold text-sm">AJ</div>
+                                <div class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></div>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="text-sm font-bold text-slate-800">Alex Johnson</h4>
+                                    <span class="text-[10px] text-slate-400 font-medium">10:45 AM</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400">Patient ID: P001</p>
+                                <p class="text-[11px] text-slate-500 mt-2 truncate font-medium">Thank you for the session today</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lisa Chen -->
+                    <div class="p-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer transition-all">
+                        <div class="flex gap-3">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#5BA4A4] font-bold text-sm shrink-0">LC</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="text-sm font-bold text-slate-800">Lisa Chen</h4>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] text-slate-400 font-medium">Yesterday</span>
+                                        <span class="w-4 h-4 bg-teal-500 text-white text-[9px] flex items-center justify-center rounded-full font-bold">2</span>
+                                    </div>
+                                </div>
+                                <p class="text-[10px] text-slate-400">Patient ID: P002</p>
+                                <p class="text-[11px] text-slate-500 mt-2 truncate font-medium italic">Can we reschedule tomorrow's...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Maria Garcia -->
+                    <div class="p-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer">
+                        <div class="flex gap-3">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#5BA4A4] font-bold text-sm shrink-0">MG</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="text-sm font-bold text-slate-800">Maria Garcia</h4>
+                                    <span class="text-[10px] text-slate-400 font-medium">2 days ago</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400">Patient ID: P003</p>
+                                <p class="text-[11px] text-slate-500 mt-2 truncate">I've been doing the breathing exercises...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thomas Anderson -->
+                    <div class="p-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer">
+                        <div class="flex gap-3">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#5BA4A4] font-bold text-sm shrink-0">TA</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="text-sm font-bold text-slate-800">Thomas Anderson</h4>
+                                    <span class="text-[10px] text-slate-400 font-medium">3 days ago</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400">Patient ID: P004</p>
+                                <p class="text-[11px] text-slate-500 mt-2 truncate">The meditation app is really helping...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emma Wilson -->
+                    <div class="p-4 border-b border-slate-50 hover:bg-slate-50 cursor-pointer">
+                        <div class="flex gap-3">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#5BA4A4] font-bold text-sm shrink-0">EW</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="text-sm font-bold text-slate-800">Emma Wilson</h4>
+                                    <span class="text-[10px] text-slate-400 font-medium">4 days ago</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400">Patient ID: P005</p>
+                                <p class="text-[11px] text-slate-500 mt-2 truncate">Looking forward to our session next...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: CHAT CONVERSATION -->
+            <div class="flex-1 flex flex-col bg-slate-50 min-w-0">
+                <!-- Chat Top Bar -->
+                <div class="h-20 px-6 bg-white border-b border-slate-100 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#5BA4A4] font-bold text-sm">AJ</div>
+                            <div class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-base font-bold text-slate-800">Alex Johnson</h4>
+                                <span class="bg-slate-100 text-[9px] font-bold text-slate-500 px-2 py-0.5 rounded-full uppercase">Patient</span>
+                            </div>
+                            <p class="text-[11px] text-emerald-500 font-bold flex items-center gap-1 mt-0.5">
+                                <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span> Online
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="p-2 hover:bg-slate-50 rounded-lg text-slate-400 hover:text-slate-600 transition-colors">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </button>
+                        <button class="p-2 hover:bg-slate-50 rounded-lg text-slate-400 hover:text-slate-600 transition-colors">
+                            <i data-lucide="video" class="w-5 h-5"></i>
+                        </button>
+                        <button class="p-2 hover:bg-slate-50 rounded-lg text-slate-400 hover:text-slate-600 transition-colors">
+                            <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-4 scrollbar-hide">
+                    <!-- Date Separator -->
+                    <div class="flex items-center gap-4 my-4">
+                        <div class="flex-1 h-px bg-slate-200"></div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase">Today</span>
+                        <div class="flex-1 h-px bg-slate-200"></div>
+                    </div>
+
+                    <!-- Patient Message -->
+                    <div class="flex gap-3 max-w-[70%]">
+                        <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-[#5BA4A4] font-bold text-xs shrink-0">AJ</div>
+                        <div>
+                            <div class="chat-bubble-patient p-4">
+                                <p class="text-sm text-slate-700">Good morning Dr. Mitchell! I wanted to share my progress from this week.</p>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1.5 ml-1">9:30 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Counselor Message -->
+                    <div class="flex gap-3 max-w-[70%] ml-auto flex-row-reverse">
+                        <div class="w-8 h-8 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold text-xs shrink-0">SM</div>
+                        <div>
+                            <div class="chat-bubble-counselor p-4">
+                                <p class="text-sm">Good morning Alex! That's wonderful to hear. I'm excited to learn about your progress. How have you been feeling overall?</p>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1.5 mr-1 text-right">9:32 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Patient Message -->
+                    <div class="flex gap-3 max-w-[70%]">
+                        <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-[#5BA4A4] font-bold text-xs shrink-0">AJ</div>
+                        <div>
+                            <div class="chat-bubble-patient p-4">
+                                <p class="text-sm text-slate-700">I've been practicing the breathing exercises you recommended. I managed 5 days without any anxiety episodes! 🎉</p>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1.5 ml-1">9:35 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Counselor Message -->
+                    <div class="flex gap-3 max-w-[70%] ml-auto flex-row-reverse">
+                        <div class="w-8 h-8 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold text-xs shrink-0">SM</div>
+                        <div>
+                            <div class="chat-bubble-counselor p-4">
+                                <p class="text-sm">That's amazing progress, Alex! 5 days is a significant milestone. The breathing techniques are clearly working for you. Keep up the great work! 👏</p>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1.5 mr-1 text-right">9:38 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Patient Message -->
+                    <div class="flex gap-3 max-w-[70%]">
+                        <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-[#5BA4A4] font-bold text-xs shrink-0">AJ</div>
+                        <div>
+                            <div class="chat-bubble-patient p-4">
+                                <p class="text-sm text-slate-700">Thank you for the session today! I really feel like I'm making progress.</p>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1.5 ml-1">10:45 AM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="p-4 bg-white border-t border-slate-100 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <button class="p-2 hover:bg-slate-50 rounded-lg text-slate-400 hover:text-slate-600 transition-colors">
+                            <i data-lucide="paperclip" class="w-5 h-5"></i>
+                        </button>
+                        <div class="flex-1 relative">
+                            <input type="text" placeholder="Type your message..." class="w-full px-5 py-3 bg-slate-50 border-none rounded-2xl text-sm focus:ring-2 focus:ring-teal-500 outline-none placeholder:text-slate-400">
+                        </div>
+                        <button class="p-2 hover:bg-slate-50 rounded-lg text-slate-400 hover:text-slate-600 transition-colors">
+                            <i data-lucide="smile" class="w-5 h-5"></i>
+                        </button>
+                        <button class="bg-teal-custom hover:bg-teal-600 text-white p-3 rounded-xl transition-colors shadow-lg shadow-teal-100">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMN 3: PATIENT INFO PANEL -->
+            <div class="w-80 bg-white border-l border-slate-100 flex flex-col shrink-0 overflow-y-auto">
+                <div class="p-6 text-center border-b border-slate-100">
+                    <div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-[#5BA4A4] font-bold text-2xl mx-auto mb-4">AJ</div>
+                    <h4 class="text-lg font-bold text-slate-800">Alex Johnson</h4>
+                    <p class="text-xs text-slate-400 font-medium">Patient ID: P001</p>
+                    <div class="flex justify-center gap-3 mt-4">
+                        <button class="p-2.5 bg-slate-50 hover:bg-teal-50 rounded-xl text-slate-400 hover:text-teal-500 transition-colors">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </button>
+                        <button class="p-2.5 bg-slate-50 hover:bg-teal-50 rounded-xl text-slate-400 hover:text-teal-500 transition-colors">
+                            <i data-lucide="video" class="w-5 h-5"></i>
+                        </button>
+                        <button class="p-2.5 bg-slate-50 hover:bg-teal-50 rounded-xl text-slate-400 hover:text-teal-500 transition-colors">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Patient Details</p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-xs text-slate-500 font-medium">Condition</span>
+                                <span class="text-xs text-slate-700 font-bold">Anxiety Disorder</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-slate-500 font-medium">Age</span>
+                                <span class="text-xs text-slate-700 font-bold">28 years</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-slate-500 font-medium">Sessions</span>
+                                <span class="text-xs text-slate-700 font-bold">8 of 12</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-xs text-slate-500 font-medium">Next Session</span>
+                                <span class="text-xs text-teal-600 font-bold">Nov 28, 10:00 AM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Recent Moods</p>
+                        <div class="flex gap-2">
+                            <div class="flex-1 bg-emerald-50 p-3 rounded-xl text-center">
+                                <span class="text-lg">😊</span>
+                                <p class="text-[9px] text-emerald-600 font-bold mt-1">Good</p>
+                            </div>
+                            <div class="flex-1 bg-yellow-50 p-3 rounded-xl text-center">
+                                <span class="text-lg">😐</span>
+                                <p class="text-[9px] text-yellow-600 font-bold mt-1">Neutral</p>
+                            </div>
+                            <div class="flex-1 bg-emerald-50 p-3 rounded-xl text-center">
+                                <span class="text-lg">😊</span>
+                                <p class="text-[9px] text-emerald-600 font-bold mt-1">Good</p>
+                            </div>
+                            <div class="flex-1 bg-emerald-50 p-3 rounded-xl text-center">
+                                <span class="text-lg">🎉</span>
+                                <p class="text-[9px] text-emerald-600 font-bold mt-1">Great</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Quick Actions</p>
+                        <div class="space-y-2">
+                            <button class="w-full flex items-center gap-3 p-3 bg-slate-50 hover:bg-teal-50 rounded-xl text-xs font-bold text-slate-600 hover:text-teal-600 transition-colors">
+                                <i data-lucide="file-text" class="w-4 h-4"></i> View Full Profile
+                            </button>
+                            <button class="w-full flex items-center gap-3 p-3 bg-slate-50 hover:bg-teal-50 rounded-xl text-xs font-bold text-slate-600 hover:text-teal-600 transition-colors">
+                                <i data-lucide="clipboard-list" class="w-4 h-4"></i> Session Notes
+                            </button>
+                            <button class="w-full flex items-center gap-3 p-3 bg-slate-50 hover:bg-teal-50 rounded-xl text-xs font-bold text-slate-600 hover:text-teal-600 transition-colors">
+                                <i data-lucide="pill" class="w-4 h-4"></i> Prescriptions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

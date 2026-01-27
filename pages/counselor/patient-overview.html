@@ -31,14 +31,14 @@
 
 <body class="flex min-h-screen text-slate-700">
     <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
-        <div class="p-8 flex items-center gap-4">
+        <a href="../../index.html" class="p-8 flex items-center gap-4 hover:opacity-80 transition-opacity block">
             <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100"><i
                     data-lucide="heart" class="text-white w-6 h-6"></i></div>
             <div>
                 <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
                 <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Counselor Portal</p>
             </div>
-        </div>
+        </a>
         <nav class="flex-1 px-4 space-y-8 mt-4 overflow-y-auto">
             <div>
                 <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p><a
@@ -100,7 +100,7 @@
                 <h2 class="text-[16px] font-bold text-slate-800">Patient Overview</h2>
             </div>
             <div class="flex items-center gap-6"><button class="text-slate-400 hover:text-slate-800"><i
-                        data-lucide="bell" class="w-6 h-6"></i></button><a href="../pages/auth/login.html"
+                        data-lucide="bell" class="w-6 h-6"></i></button><a href="../auth/login.html"
                     class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">Log
                     Out <i data-lucide="log-out" class="w-4 h-4"></i></a></div>
         </header>
@@ -132,32 +132,98 @@
             </div>
 
             <div class="grid grid-cols-2 gap-8">
+                <!-- Habit Tracking & Health -->
                 <div class="bg-white rounded-[32px] border border-gray-50 card-shadow p-8">
-                    <h4 class="text-lg font-bold text-slate-700 mb-6">Patient Notes</h4>
-                    <textarea
-                        class="w-full h-48 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200"
-                        placeholder="Add clinical notes here..."></textarea>
-                    <button
-                        class="mt-4 bg-[#5BA4A4] text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-[#4A8989] transition-all">Save
-                        Notes</button>
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-lg font-bold text-slate-700">Habit Tracking</h4>
+                        <span
+                            class="bg-red-50 text-red-500 px-3 py-1 rounded-full text-xs font-bold uppercase flex items-center gap-1"><i
+                                data-lucide="alert-circle" class="w-3 h-3"></i> High Usage</span>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Bad Habit: Smoking -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="font-bold text-slate-600">Smoking (Cigarettes/Day)</span>
+                                <span class="text-red-500 font-bold">12 (Limit: 5)</span>
+                            </div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-red-400 w-[80%] rounded-full"></div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Increased by 20% this week</p>
+                        </div>
+
+                        <!-- Good Habit: Meditation -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="font-bold text-slate-600">Meditation (Minutes)</span>
+                                <span class="text-teal-500 font-bold">15m</span>
+                            </div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-teal-400 w-[30%] rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Good Habit: Water -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="font-bold text-slate-600">Water Intake (Glasses)</span>
+                                <span class="text-teal-500 font-bold">6/8</span>
+                            </div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-400 w-[75%] rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-50">
+                        <h4 class="text-sm font-bold text-slate-700 mb-4">Health Reports</h4>
+                        <button onclick="alert('Downloading Detailed Health PDF...')"
+                            class="w-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="file-text" class="w-4 h-4"></i> Generate Health Details PDF
+                        </button>
+                    </div>
                 </div>
 
-                <div class="bg-white rounded-[32px] border border-gray-50 card-shadow p-8">
-                    <h4 class="text-lg font-bold text-slate-700 mb-6">History</h4>
-                    <ul class="space-y-4">
-                        <li class="flex items-center gap-4">
-                            <div class="w-2 h-2 rounded-full bg-teal-400"></div>
-                            <p class="text-sm text-slate-600">Initial consultation completed regarding anxiety.</p>
-                        </li>
-                        <li class="flex items-center gap-4">
-                            <div class="w-2 h-2 rounded-full bg-slate-300"></div>
-                            <p class="text-sm text-slate-600">Prescribed Sertraline 50mg daily.</p>
-                        </li>
-                        <li class="flex items-center gap-4">
-                            <div class="w-2 h-2 rounded-full bg-teal-400"></div>
-                            <p class="text-sm text-slate-600">Reported improved sleep patterns.</p>
-                        </li>
-                    </ul>
+                <!-- History & Notes -->
+                <div class="bg-white rounded-[32px] border border-gray-50 card-shadow p-8 flex flex-col">
+                    <h4 class="text-lg font-bold text-slate-700 mb-6">Patient Notes & History</h4>
+                    <div class="flex-1 overflow-y-auto max-h-[300px] mb-6 pr-2">
+                        <ul class="space-y-6 relative border-l-2 border-slate-100 ml-3 pl-6">
+                            <li class="relative">
+                                <div
+                                    class="absolute -left-[29px] top-1 w-4 h-4 rounded-full bg-teal-400 border-2 border-white ring-1 ring-slate-100">
+                                </div>
+                                <p class="text-xs text-slate-400 font-bold mb-1">Oct 15, 2025</p>
+                                <p class="text-sm text-slate-600">Reported improved sleep patterns after starting
+                                    meditation routine.</p>
+                            </li>
+                            <li class="relative">
+                                <div
+                                    class="absolute -left-[29px] top-1 w-4 h-4 rounded-full bg-slate-300 border-2 border-white ring-1 ring-slate-100">
+                                </div>
+                                <p class="text-xs text-slate-400 font-bold mb-1">Oct 01, 2025</p>
+                                <p class="text-sm text-slate-600">Prescribed Sertraline 50mg daily for anxiety symptoms.
+                                </p>
+                            </li>
+                            <li class="relative">
+                                <div
+                                    class="absolute -left-[29px] top-1 w-4 h-4 rounded-full bg-teal-400 border-2 border-white ring-1 ring-slate-100">
+                                </div>
+                                <p class="text-xs text-slate-400 font-bold mb-1">Sep 15, 2025</p>
+                                <p class="text-sm text-slate-600">Initial consultation completed. Identified smoking
+                                    triggers.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <textarea
+                        class="w-full h-32 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-teal-200 mt-auto"
+                        placeholder="Add new clinical note..."></textarea>
+                    <button
+                        class="mt-4 bg-[#5BA4A4] text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-[#4A8989] transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4"></i> Save Note
+                    </button>
                 </div>
             </div>
         </div>

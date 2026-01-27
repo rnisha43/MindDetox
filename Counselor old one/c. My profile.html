@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFB; }
+        .sidebar-item:hover { background-color: #F3F4F6; }
+        .sidebar-item.active { background-color: #5BA4A4; color: white; }
+        .sidebar-item.active i { color: white; }
+        .card-shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03); }
+        .input-field { background-color: #F1F5F9; border: none; border-radius: 12px; width: 100%; padding: 10px 16px; font-size: 14px; color: #334155; outline: none; }
+        .input-with-icon { padding-left: 40px; }
+        .btn-teal { background-color: #5BA4A4; color: white; transition: background-color 0.2s; }
+        .btn-teal:hover { background-color: #4A8989; }
+    </style>
+</head>
+<body class="flex min-h-screen text-slate-700">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-slate-100 flex flex-col fixed h-full z-20">
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-teal-100">
+                <i data-lucide="heart" class="text-white w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-slate-800 leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Counselor Portal</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-3 space-y-6 mt-4 overflow-y-auto">
+            <div>
+                <p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Overview</p>
+                <a href="counselor-dashboard.html" class="sidebar-item active flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i> Dashboard
+                </a>
+            </div>
+
+            <div>
+                <p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Patient Management</p>
+                <div class="space-y-1">
+                    <a href="c.my patients.html" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500">
+                        <i data-lucide="users" class="w-4 h-4"></i> My Patients
+                    </a>
+                    <a href="c.appoinments.html" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> Appointments
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Sessions</p>
+                <a href="c.appoinments.html" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500">
+                    <i data-lucide="video" class="w-4 h-4"></i> Start Session
+                </a>
+            </div>
+
+            <div>
+                <p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Communication</p>
+                <a href="c.Chat.html" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500">
+                    <i data-lucide="message-square" class="w-4 h-4"></i> Chat
+                </a>
+            </div>
+
+            <div>
+                <p class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Account</p>
+                <a href="c. removal request.html" class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-500">
+                    <i data-lucide="user-x" class="w-4 h-4"></i> Remove Request
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-4 border-t border-slate-50 mt-auto">
+            <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl">
+                <div class="w-10 h-10 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold text-xs">SM</div>
+                <div class="min-w-0">
+                    <p class="text-sm font-bold text-slate-800 truncate">Dr. Sarah Mitchell</p>
+                    <p class="text-[11px] text-slate-400">Counselor</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-64 flex-1 flex flex-col">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-slate-100 px-10 flex items-center justify-between sticky top-0 z-10">
+            <h2 class="text-sm font-bold text-slate-800">My profile</h2>
+            <div class="flex items-center gap-6">
+                <button class="text-slate-400 hover:text-slate-800"><i data-lucide="bell" class="w-5 h-5"></i></button>
+                <button class="bg-red-500 hover:bg-red-600 text-white px-5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2">
+                    Log Out <i data-lucide="log-out" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="p-10 max-w-6xl w-full">
+            <div class="mb-10">
+                <h3 class="text-2xl font-bold text-slate-800">My Profile</h3>
+                <p class="text-slate-400 mt-1 font-medium">Manage your personal information and track your journey</p>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8">
+                <!-- Left Column (Forms) -->
+                <div class="col-span-8 space-y-8">
+                    <!-- Personal Info Card -->
+                    <div class="bg-white p-10 rounded-[32px] border border-slate-100 card-shadow">
+                        <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-8">Personal Information</h4>
+                        
+                        <!-- Profile Pic Section -->
+                        <div class="flex items-center gap-8 mb-10">
+                            <div class="w-24 h-24 rounded-full bg-slate-50 border-4 border-white flex items-center justify-center text-teal-600 font-bold text-2xl shadow-sm">AJ</div>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-slate-800">Profile Picture</p>
+                                <p class="text-[11px] text-slate-400 mt-1">Upload a square image, at least 400x400px</p>
+                                <div class="flex gap-4 mt-4">
+                                    <div class="h-10 flex-1 bg-slate-50 rounded-xl"></div>
+                                    <button class="px-6 py-2 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-2 hover:bg-slate-50">
+                                        <i data-lucide="upload" class="w-4 h-4"></i> Upload
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Grid -->
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-2">First Name</label>
+                                    <input type="text" value="Alex" class="input-field">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-2">Last Name</label>
+                                    <input type="text" value="Johnson" class="input-field">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Email</label>
+                                <div class="relative">
+                                    <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                                    <input type="email" value="alex.johnson@email.com" class="input-field input-with-icon">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Phone Number</label>
+                                <div class="relative">
+                                    <i data-lucide="phone" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                                    <input type="text" value="+1 (555) 123-4567" class="input-field input-with-icon">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Bio</label>
+                                <textarea placeholder="Tell us about yourself and your goals..." class="input-field h-32 resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 mt-10">
+                            <button class="btn-teal px-8 py-3 rounded-xl font-bold text-sm">Save Changes</button>
+                            <button class="px-8 py-3 bg-slate-50 text-slate-600 rounded-xl font-bold text-sm hover:bg-slate-100">Cancel</button>
+                        </div>
+                    </div>
+
+                    <!-- Habit Goals Card -->
+                    <div class="bg-white p-10 rounded-[32px] border border-slate-100 card-shadow">
+                        <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-8">Habit Goals</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Primary Goal</label>
+                                <input type="text" value="Stay smoke-free" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Start Date</label>
+                                <div class="relative">
+                                    <i data-lucide="calendar" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                                    <input type="text" class="input-field input-with-icon">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">What motivates you?</label>
+                                <textarea placeholder="Your motivation..." class="input-field h-24 resize-none"></textarea>
+                            </div>
+                            <button class="btn-teal px-8 py-3 rounded-xl font-bold text-sm mt-4">Update Goals</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Stats) -->
+                <div class="col-span-4 space-y-8">
+                    <!-- Your Stats Card -->
+                    <div class="bg-white p-8 rounded-[32px] border border-slate-100 card-shadow">
+                        <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-8">Your Stats</h4>
+                        <div class="space-y-6">
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-50">
+                                <div class="flex items-center gap-2 text-teal-600 mb-2">
+                                    <i data-lucide="flame" class="w-4 h-4"></i>
+                                    <span class="text-xs font-bold">Current Streak</span>
+                                </div>
+                                <p class="text-4xl font-bold text-slate-800">12 days</p>
+                            </div>
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-50">
+                                <div class="flex items-center gap-2 text-blue-500 mb-2">
+                                    <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                    <span class="text-xs font-bold">Best Streak</span>
+                                </div>
+                                <p class="text-4xl font-bold text-slate-800">28 days</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements Card -->
+                    <div class="bg-white p-8 rounded-[32px] border border-slate-100 card-shadow">
+                        <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-8">Achievements</h4>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-4 rounded-2xl flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-teal-500 shadow-sm">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">First Week</p>
+                                    <p class="text-[10px] text-slate-400">7 day streak</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-2xl flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-teal-500 shadow-sm">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">Consistency</p>
+                                    <p class="text-[10px] text-slate-400">10 check-ins</p>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-2xl flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-teal-500 shadow-sm">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">Self Care</p>
+                                    <p class="text-[10px] text-slate-400">Booked session</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Need Support Card -->
+                    <div class="bg-slate-50 p-8 rounded-[32px] border border-slate-100 text-center">
+                        <h4 class="text-md font-bold text-slate-800 mb-4">Need Support?</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-8">Connect with a specialist to discuss your progress</p>
+                        <button class="w-full btn-teal py-3 rounded-xl font-bold text-sm">Find a Doctor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

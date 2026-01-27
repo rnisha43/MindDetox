@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindDetox - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFB;
+        }
+
+        .sidebar-item:hover {
+            background-color: #F3F4F6;
+        }
+
+        .sidebar-item.active {
+            background-color: #5BA4A4;
+            color: white;
+        }
+
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen text-slate-700">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-white border-r border-gray-100 flex flex-col fixed h-full z-20">
+        <a href="../../index.html" class="p-8 flex items-center gap-4 hover:opacity-80 transition-opacity block">
+            <div class="w-10 h-10 bg-[#14B8A6] rounded-xl flex items-center justify-center shadow-lg shadow-teal-100">
+                <i data-lucide="heart" class="text-white w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-none">MindDetox</h1>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Admin Portal</p>
+            </div>
+        </a>
+
+        <nav class="flex-1 px-4 space-y-8 mt-4 overflow-y-auto">
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Overview</p>
+                <a href="dashboard.html"
+                    class="sidebar-item active flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold transition-colors">
+                    <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">User Management</p>
+                <div class="space-y-2">
+                    <a href="patients.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="users" class="w-5 h-5"></i> Patients
+                    </a>
+                    <a href="counsellors.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="stethoscope" class="w-5 h-5"></i> Counselors
+                    </a>
+                    <a href="assignments.html"
+                        class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                        <i data-lucide="link" class="w-5 h-5"></i> Assignments
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Analytics</p>
+                <a href="reports.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i> Reports
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Account</p>
+                <a href="profile.html"
+                    class="sidebar-item flex items-center gap-4 px-4 py-3 rounded-2xl text-[14px] font-semibold text-slate-500 transition-colors">
+                    <i data-lucide="user" class="w-5 h-5"></i> My Profile
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-6 border-t border-gray-50 flex items-center gap-4 mt-auto">
+            <div class="w-12 h-12 rounded-full bg-[#5BA4A4] flex items-center justify-center text-white font-bold">AD
+            </div>
+            <div>
+                <p class="text-[14px] font-bold text-slate-800 leading-none">Admin User</p>
+                <p class="text-[12px] text-slate-400 mt-1">Administrator</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-72 flex-1 flex flex-col">
+        <header
+            class="h-20 bg-white border-b border-gray-100 px-10 flex items-center justify-between sticky top-0 z-10">
+            <h2 class="text-[16px] font-bold text-slate-800">Admin Dashboard</h2>
+            <div class="flex items-center gap-6">
+                <button class="text-slate-400 hover:text-slate-800"><i data-lucide="bell" class="w-6 h-6"></i></button>
+                <a href="../auth/login.html"
+                    class="bg-[#F87171] hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+                    Log Out <i data-lucide="log-out" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="p-10 max-w-6xl mx-auto w-full">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-800">Dashboard Overview</h3>
+                    <p class="text-slate-400 mt-2 font-medium">System health and key metrics</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-4 gap-6 mb-10">
+                <div class="bg-white p-8 rounded-[28px] border border-gray-50 card-shadow">
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-slate-800 mb-2">248</p>
+                    <p class="text-sm font-bold text-slate-400">Total Patients</p>
+                </div>
+                <div class="bg-white p-8 rounded-[28px] border border-gray-50 card-shadow">
+                    <div class="w-10 h-10 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-slate-800 mb-2">18</p>
+                    <p class="text-sm font-bold text-slate-400">Active Counselors</p>
+                </div>
+                <div class="bg-white p-8 rounded-[28px] border border-gray-50 card-shadow">
+                    <div
+                        class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-slate-800 mb-2">1,234</p>
+                    <p class="text-sm font-bold text-slate-400">Sessions This Month</p>
+                </div>
+                <div class="bg-white p-8 rounded-[28px] border border-gray-50 card-shadow">
+                    <div
+                        class="w-10 h-10 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-slate-800 mb-2">$45.2K</p>
+                    <p class="text-sm font-bold text-slate-400">Revenue This Month</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8">
+                <!-- Left Column -->
+                <div class="col-span-8 space-y-8">
+                    <!-- Recent Activity -->
+                    <div class="bg-white p-8 rounded-[32px] border border-gray-50 card-shadow">
+                        <h4 class="text-lg font-bold text-slate-700 mb-6">Recent Activity</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
+                                <div
+                                    class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600">
+                                    <i data-lucide="user-plus" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold text-slate-700">New patient registered</p>
+                                    <p class="text-xs text-slate-400">John Smith joined the platform</p>
+                                </div>
+                                <span class="text-xs text-slate-400">2 hours ago</span>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
+                                <div
+                                    class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+                                    <i data-lucide="video" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold text-slate-700">Session completed</p>
+                                    <p class="text-xs text-slate-400">Dr. White completed session with Sarah J.</p>
+                                </div>
+                                <span class="text-xs text-slate-400">3 hours ago</span>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
+                                <div
+                                    class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center text-teal-600">
+                                    <i data-lucide="link" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold text-slate-700">New assignment created</p>
+                                    <p class="text-xs text-slate-400">Mike Chen assigned to Dr. Roberts</p>
+                                </div>
+                                <span class="text-xs text-slate-400">5 hours ago</span>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl">
+                                <div
+                                    class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600">
+                                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold text-slate-700">Counselor resignation request</p>
+                                    <p class="text-xs text-slate-400">Dr. Martinez submitted resignation</p>
+                                </div>
+                                <span class="text-xs text-slate-400">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Usage -->
+                    <div class="bg-white p-8 rounded-[32px] border border-gray-50 card-shadow">
+                        <h4 class="text-lg font-bold text-slate-700 mb-6">Platform Usage This Week</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-bold text-slate-600">Sessions Completed</span>
+                                    <span class="text-sm font-bold text-teal-600">312 sessions</span>
+                                </div>
+                                <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-teal-400 to-teal-600 rounded-full"
+                                        style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-bold text-slate-600">Patient Engagement</span>
+                                    <span class="text-sm font-bold text-blue-600">89% active</span>
+                                </div>
+                                <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-blue-400 to-blue-600 rounded-full"
+                                        style="width: 89%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-sm font-bold text-slate-600">Counselor Availability</span>
+                                    <span class="text-sm font-bold text-purple-600">94% scheduled</span>
+                                </div>
+                                <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-purple-400 to-purple-600 rounded-full"
+                                        style="width: 94%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-span-4 space-y-8">
+                    <!-- Pending Actions -->
+                    <div class="bg-white p-8 rounded-[32px] border border-gray-50 card-shadow">
+                        <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-6">Pending Actions</h4>
+                        <div class="space-y-3">
+                            <div
+                                class="flex items-center justify-between p-3 bg-orange-50 rounded-xl border border-orange-100">
+                                <span class="text-sm font-medium text-slate-700">New registrations</span>
+                                <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">5</span>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-3 bg-blue-50 rounded-xl border border-blue-100">
+                                <span class="text-sm font-medium text-slate-700">Assignment requests</span>
+                                <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">3</span>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-3 bg-red-50 rounded-xl border border-red-100">
+                                <span class="text-sm font-medium text-slate-700">Resignation requests</span>
+                                <span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white p-8 rounded-[32px] border border-gray-50 card-shadow">
+                        <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-6">Quick Actions</h4>
+                        <div class="space-y-3">
+                            <a href="patients.html"
+                                class="w-full bg-slate-50 text-slate-600 py-4 rounded-xl text-sm font-bold flex items-center justify-center gap-3 hover:bg-slate-100">
+                                <i data-lucide="users" class="w-4 h-4"></i> Manage Patients
+                            </a>
+                            <a href="counsellors.html"
+                                class="w-full bg-slate-50 text-slate-600 py-4 rounded-xl text-sm font-bold flex items-center justify-center gap-3 hover:bg-slate-100">
+                                <i data-lucide="stethoscope" class="w-4 h-4"></i> Manage Counselors
+                            </a>
+                            <a href="assignments.html"
+                                class="w-full bg-slate-50 text-slate-600 py-4 rounded-xl text-sm font-bold flex items-center justify-center gap-3 hover:bg-slate-100">
+                                <i data-lucide="link" class="w-4 h-4"></i> Create Assignment
+                            </a>
+                            <a href="reports.html"
+                                class="w-full bg-slate-50 text-slate-600 py-4 rounded-xl text-sm font-bold flex items-center justify-center gap-3 hover:bg-slate-100">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4"></i> View Reports
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
